@@ -29,14 +29,18 @@ func get_input():
 	if Input.is_action_just_pressed("selected"):
 		unit_selected = true
 	if Input.is_action_just_pressed("move") and unit_selected == true:
-		generate_path($Player)
+		var mouse_pos = get_viewport().get_mouse_position()
+		# we need to convert the mouse position in the viewport to a local position and feed it in
+		# or we could find another method for getting the mosue location, such as via Input event
+		var tile_pos = mouse_pos
+		generate_path($Player, tile_pos)
 
 
-func generate_path(selected_unit: Node2D):
+func generate_path(selected_unit: Node2D, target_pos: Vector2):
 	if selected_unit:
 		var id_path = astar_grid.get_id_path(
 			tile_map.local_to_map(selected_unit.position),
-			tile_map.local_to_map(get_viewport().get_mouse_position())
+			tile_map.local_to_map(target_pos)
 		).slice(1)
 		
 		if id_path.is_empty() == false:
