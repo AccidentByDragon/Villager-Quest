@@ -15,6 +15,3 @@ res = SubResource("Resource_00aus")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=733742928]
 scale = Vector2(0.125, 0.125)
 texture = ExtResource("1_pmukk")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=219601286]
-zoom = Vector2(10, 10)

@@ -367,8 +367,9 @@ offset_bottom = 40.0
 [node name="Characters" type="Node2D" parent="." unique_id=1614148850]
 
 [node name="Player" parent="." unique_id=1584130024 instance=ExtResource("3_d6e32")]
-position = Vector2(8, 8)
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1815847405]
 position = Vector2(-50, -72)
 texture = ExtResource("4_5pa0r")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=616827129]
