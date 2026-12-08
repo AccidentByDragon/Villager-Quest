@@ -22,7 +22,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	
 	var target_position = tile_map.map_to_local(current_id_path.front())
-	currenty_selected_unit.position = global_position.move_toward(target_position, 200)
+	currenty_selected_unit.position = currenty_selected_unit.position.move_toward(target_position, 200)
 	#print(target_position)
 	#print(currenty_selected_unit.position)
 	if currenty_selected_unit.position == target_position:
