@@ -14,7 +14,8 @@ func _ready() -> void:
 	astar_grid.cell_size = Data.CELL_SIZE
 	astar_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	astar_grid.update()
-	currenty_selected_unit = $Characters/Player
+	currenty_selected_unit = $Characters/Player_Overworld
+
 
 
 func _physics_process(_delta: float) -> void:
@@ -59,3 +60,16 @@ func generate_path(selected_unit: Node2D, target_pos: Vector2):
 		
 		if id_path.is_empty() == false:
 			current_id_path = id_path
+
+func open_shop(_shop_type: Enums.SettlementType):
+	$CanvasLayer/UI/MenuUI.show()
+
+func close_shop():
+	$CanvasLayer/UI/MenuUI.hide()
+
+func _on_settlement_menu_open_recruit_tab() -> void:
+	$CanvasLayer/UI/RecruitmentTab.show()
+
+
+func _on_settlement_menu_open_shop_tab() -> void:
+	$CanvasLayer/UI/ShoppingTab.show()

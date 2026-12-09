@@ -1,18 +1,37 @@
 [gd_scene format=3 uid="uid://vr6hedttrdyh"]
 
-[ext_resource type="Script" uid="uid://c487chrrt0ii" path="res://settlement.gd" id="1_ktfcl"]
+[ext_resource type="Script" uid="uid://d3pv6euoovhtc" path="res://Scenes/objects/settlement.gd" id="1_ktfcl"]
 [ext_resource type="Script" uid="uid://dqddr0o0vp7l5" path="res://resources/settlement_res.gd" id="2_0uys6"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_ckyp8"]
 
-[sub_resource type="Resource" id="Resource_00aus"]
+[sub_resource type="Resource" id="Resource_0uys6"]
 script = ExtResource("2_0uys6")
 map_texture = ExtResource("2_ckyp8")
-icon_texture = ExtResource("2_ckyp8")
 metadata/_custom_type_script = "uid://dqddr0o0vp7l5"
 
-[node name="Settlement" type="Node2D" unique_id=1695151106]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2pdln"]
+size = Vector2(126, 126)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_00aus"]
+size = Vector2(154, 148)
+
+[node name="Settlement" type="StaticBody2D" unique_id=1216097910 groups=["Settlements"]]
+collision_layer = 2
+collision_mask = 0
 script = ExtResource("1_ktfcl")
-res = SubResource("Resource_00aus")
+res = SubResource("Resource_0uys6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1229995561]
+shape = SubResource("RectangleShape2D_2pdln")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=168654684]
 texture = ExtResource("2_ckyp8")
+
+[node name="Player_Detection" type="Area2D" parent="." unique_id=1135754770]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player_Detection" unique_id=235375484]
+shape = SubResource("RectangleShape2D_00aus")
+
+[connection signal="body_entered" from="Player_Detection" to="." method="_on_player_detection_body_entered"]
+[connection signal="body_exited" from="Player_Detection" to="." method="_on_player_detection_body_exited"]

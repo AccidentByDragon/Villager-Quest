@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bc7wt1doshnt2"]
+
+[ext_resource type="Script" uid="uid://c7fqo3ywc4hpb" path="res://Scenes/UI/settlement_menu.gd" id="1_3mon0"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_s01qe"]
+
+[node name="SettlementMenu" type="Control" unique_id=110660490]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3mon0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1075221271]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer" unique_id=977966296]
+custom_minimum_size = Vector2(140, 400)
+layout_mode = 2
+color = Color(0.3577298, 0.3732141, 0.15700847, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/ColorRect" unique_id=2115527175]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 133.0
+offset_bottom = 203.0
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/ColorRect/VBoxContainer" unique_id=591694414]
+layout_mode = 2
+texture = ExtResource("1_s01qe")
+
+[node name="Label" type="Label" parent="VBoxContainer/ColorRect/VBoxContainer" unique_id=406119055]
+layout_mode = 2
+text = "Settlment Name"
+
+[node name="RecruitButton" type="Button" parent="VBoxContainer/ColorRect/VBoxContainer" unique_id=1571582715]
+layout_mode = 2
+text = "Recruit"
+
+[node name="ShopButton" type="Button" parent="VBoxContainer/ColorRect/VBoxContainer" unique_id=1155832700]
+layout_mode = 2
+text = "Shop"
+
+[connection signal="pressed" from="VBoxContainer/ColorRect/VBoxContainer/RecruitButton" to="." method="emit_recruit_tab"]
+[connection signal="pressed" from="VBoxContainer/ColorRect/VBoxContainer/ShopButton" to="." method="emit_shop_tab"]

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cp5auybdq68c1"]
+
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_pmukk"]
+[ext_resource type="Script" uid="uid://bmtvm5f2ickat" path="res://Scenes/characters/player_overworld.gd" id="1_vsre8"]
+[ext_resource type="Script" uid="uid://bcxdko2nt0trb" path="res://resources/unit_res.gd" id="2_bpr03"]
+
+[sub_resource type="Resource" id="Resource_00aus"]
+script = ExtResource("2_bpr03")
+metadata/_custom_type_script = "uid://bcxdko2nt0trb"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_00aus"]
+size = Vector2(12, 12)
+
+[node name="Player_Overworld" type="AnimatableBody2D" unique_id=407015143 groups=["Player"]]
+script = ExtResource("1_vsre8")
+res = SubResource("Resource_00aus")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=733742928]
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("1_pmukk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1087598413]
+shape = SubResource("RectangleShape2D_00aus")

@@ -5,10 +5,11 @@ const CELL_SIZE = Vector2(TILE_SIZE, TILE_SIZE)
 
 const SETTLEMENT_DATA = {
 	Enums.SettlementType.VILLAGE: {
+		'name': 'village',
 		'map_texture': 'res://icon.svg',
 		'icon_texture': 'res://icon.svg',
 		'is_shop': false,
-		'spawns_hostiles': false,
+		'can_be_infested': false,
 		'buys': {
 			'bread':Enums.Resources.BREAD,
 			'meat': Enums.Resources.MEAT,
@@ -20,10 +21,11 @@ const SETTLEMENT_DATA = {
 		},
 	},
 	Enums.SettlementType.MINE:{
+		'name': 'mine',
 		'map_texture': 'res://icon.svg',
 		'icon_texture': 'res://icon.svg',
 		'is_shop': true,
-		'spawns_hostiles': false,
+		'can_be_infested': true,
 		'buys': {
 			'bread':Enums.Resources.BREAD,
 			'meat': Enums.Resources.MEAT,
@@ -35,10 +37,11 @@ const SETTLEMENT_DATA = {
 		},
 	},
 	Enums.SettlementType.FOREST: {
+		'name': 'forest',
 		'map_texture': 'res://icon.svg',
 		'icon_texture': 'res://icon.svg',
 		'is_shop': true,
-		'spawns_hostiles': false,
+		'can_be_infested': true,
 		'buys': {
 			'bread':Enums.Resources.BREAD,
 			'meat': Enums.Resources.MEAT,
@@ -49,10 +52,11 @@ const SETTLEMENT_DATA = {
 		},
 	},
 	Enums.SettlementType.HUNTINGCAMP: {
+		'name': 'Hunting Camp',
 		'map_texture': 'res://icon.svg',
 		'icon_texture': 'res://icon.svg',
 		'is_shop': true,
-		'spawns_hostiles': false,
+		'can_be_infested': true,
 		'buys': {
 			'bread':Enums.Resources.BREAD,
 			'wood':Enums.Resources.WOOD,
@@ -63,10 +67,11 @@ const SETTLEMENT_DATA = {
 		},
 	},
 	Enums.SettlementType.FARM: {
+		'name': 'Farm',
 		'map_texture': 'res://icon.svg',
 		'icon_texture': 'res://icon.svg',
 		'is_shop': true,
-		'spawns_hostiles': false,
+		'can_be_infested': true,
 		'buys': {
 			'bread':Enums.Resources.BREAD,
 			'metal':Enums.Resources.METAL,
@@ -78,10 +83,11 @@ const SETTLEMENT_DATA = {
 		},
 	},
 	Enums.SettlementType.MILL: {
+		'name': 'Mill',
 		'map_texture': 'res://icon.svg',
 		'icon_texture': 'res://icon.svg',
 		'is_shop': true,
-		'spawns_hostiles': false,
+		'can_be_infested': true,
 		'buys': {
 			'grain':Enums.Resources.GRAIN,
 			'metal':Enums.Resources.METAL,
@@ -89,18 +95,6 @@ const SETTLEMENT_DATA = {
 		},
 		'sells': {
 			'bread':Enums.Resources.BREAD,
-		},
-	},
-	Enums.SettlementType.GRAVEYARD: {
-		'map_texture': 'res://icon.svg',
-		'icon_texture': 'res://icon.svg',
-		'is_shop': false,
-		'spawns_hostiles': false,
-		'buys': {
-			
-		},
-		'sells': {
-			
 		},
 	}
 }

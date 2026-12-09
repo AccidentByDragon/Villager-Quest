@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cj64we7jcmyif"]
+
+[ext_resource type="Script" uid="uid://ban6sea18egxe" path="res://Scenes/characters/units/unit.gd" id="1_qs5a5"]
+
+[node name="Unit" type="AnimatableBody2D" unique_id=1540755088]
+script = ExtResource("1_qs5a5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1503327021]
