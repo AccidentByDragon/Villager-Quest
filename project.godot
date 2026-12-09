@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Data="*uid://bfaicmjv8iyrw"
+Enums="*uid://84sp4uy5j07n"
 
 [display]
 

@@ -14,7 +14,7 @@ func _ready() -> void:
 	astar_grid.cell_size = Data.CELL_SIZE
 	astar_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	astar_grid.update()
-	currenty_selected_unit = $Player
+	currenty_selected_unit = $Characters/Player
 
 
 func _physics_process(_delta: float) -> void:
@@ -46,7 +46,7 @@ func get_input():
 		var tile_pos = tile_map.local_to_map(mouse_pos)
 		print(mouse_pos)
 		print(tile_pos)
-		generate_path($Player, tile_pos)
+		generate_path(currenty_selected_unit, tile_pos)
 		#this works, as far as i can tell, the solution was to get the mouse global position
 		#instead of event position or viewport position
 

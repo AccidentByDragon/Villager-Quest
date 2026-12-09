@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://c487chrrt0ii" path="res://settlement.gd" id="1_ktfcl"]
 [ext_resource type="Script" uid="uid://dqddr0o0vp7l5" path="res://resources/settlement_res.gd" id="2_0uys6"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_ckyp8"]
 
 [sub_resource type="Resource" id="Resource_00aus"]
 script = ExtResource("2_0uys6")
+map_texture = ExtResource("2_ckyp8")
+icon_texture = ExtResource("2_ckyp8")
 metadata/_custom_type_script = "uid://dqddr0o0vp7l5"
 
 [node name="Settlement" type="Node2D" unique_id=1695151106]
@@ -12,3 +15,4 @@ script = ExtResource("1_ktfcl")
 res = SubResource("Resource_00aus")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=168654684]
+texture = ExtResource("2_ckyp8")

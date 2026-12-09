@@ -1,1 +1,4 @@
 extends Node
+
+enum SettlementType {VILLAGE, MINE, FOREST, HUNTINGCAMP, FARM, MILL, GRAVEYARD}
+enum Resources {BREAD, MEAT, ORE, WOOD, GRAIN, METAL}
