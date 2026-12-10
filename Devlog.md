@@ -17,3 +17,6 @@ so far this has solved the issues i have had with mouse controlled movement on t
 ### Mechanics
 Continued writing basic setup enums and data, as well as creation of menus;
 most of the main menu scenes are done, but i need to begin working on the functions that will create the contents of the shops
+
+## 10/12
+Began process of connecting settlement shops to UI, but have stumbled upon an issue on how to sort out the settlement information, not a hard issue to solve just a necessary one
