@@ -19,4 +19,8 @@ Continued writing basic setup enums and data, as well as creation of menus;
 most of the main menu scenes are done, but i need to begin working on the functions that will create the contents of the shops
 
 ## 10/12
-Began process of connecting settlement shops to UI, but have stumbled upon an issue on how to sort out the settlement information, not a hard issue to solve just a necessary one
+### Connect Shop Menus to settlement Enums
+Began process of connecting settlement shops to UI, but have stumbled upon an issue on how to sort out the settlement information, not a hard issue to solve just a necessary one; the main part of the issue is how do i determine what a settlement is without prewriting it in the inspector; i have put a temporary solution in that via a string determines what type a settlement is or defaults to a valid one if empty or invalid, which for current setup is fine but a proper solution is needed if i am serious about making random generation.
+Otherwise this is done for item purchasing.
+### Create Inventory System
+begun work on this, currently largely works but has no representation in game currently, need to sort out control nodes to show the inventory to the player ingame, perhaps worth making a UI for the game in general while doing this.

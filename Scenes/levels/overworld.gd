@@ -1,5 +1,14 @@
 extends Node2D
 
+const SETTLEMENT_TYPES={
+	'Village': Enums.SettlementType.VILLAGE,
+	'Mine': Enums.SettlementType.MINE,
+	'Forest': Enums.SettlementType.FOREST,
+	'Hunting Camp': Enums.SettlementType.HUNTINGCAMP,
+	'Farm': Enums.SettlementType.FARM,
+	'Mill': Enums.SettlementType.MILL
+}
+
 var astar_grid: AStarGrid2D
 @onready var tile_map: TileMapLayer = $TileLayers/GroundLayer
 @onready var camera : Camera2D = $Camera2D
@@ -7,7 +16,7 @@ var unit_selected: bool = false
 var current_id_path: Array[Vector2i]
 var currenty_selected_unit: Node2D
 var current_settlement: Node2D
-
+var current_state: Enums.PlayerState
 
 func _ready() -> void:
 	astar_grid = AStarGrid2D.new()
@@ -16,26 +25,31 @@ func _ready() -> void:
 	astar_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	astar_grid.update()
 	currenty_selected_unit = $Characters/Player_Overworld
+	current_state = Enums.PlayerState.ACTIVE
 	for settlement in get_tree().get_nodes_in_group('Settlements'):
 		var settlement_res = SettlementResource.new()
-		settlement_res.setup()
+		var settlement_type_exists = SETTLEMENT_TYPES.has(settlement.settlement_type_string)
+		settlement_res.setup(
+			SETTLEMENT_TYPES[settlement.settlement_type_string] if settlement_type_exists 
+			else Enums.SettlementType.VILLAGE)
 		settlement.setup(self, settlement_res)
+		# this will do for now but we need a solution if we want Random generation
+		
 		# add Function to mark Settlement on Grid
 		
 
-
-
 func _physics_process(_delta: float) -> void:
-	get_input()
-	if current_id_path.is_empty():
-		return
-	
-	var target_position = tile_map.map_to_local(current_id_path.front())
-	currenty_selected_unit.position = currenty_selected_unit.position.move_toward(target_position, 50)
-	#print(target_position)
-	#print(currenty_selected_unit.position)
-	if currenty_selected_unit.position == target_position:
-		current_id_path.pop_front()
+	if current_state == Enums.PlayerState.ACTIVE or Enums.PlayerState.RESTING:
+		get_input()
+		if current_id_path.is_empty():
+			return
+		
+		var target_position = tile_map.map_to_local(current_id_path.front())
+		currenty_selected_unit.position = currenty_selected_unit.position.move_toward(target_position, 50)
+		#print(target_position)
+		#print(currenty_selected_unit.position)
+		if currenty_selected_unit.position == target_position:
+			current_id_path.pop_front()
 
 func get_input():
 	if Input.is_action_just_pressed("selected"):
@@ -68,19 +82,20 @@ func generate_path(selected_unit: Node2D, target_pos: Vector2):
 		if id_path.is_empty() == false:
 			current_id_path = id_path
 
+
 func open_shop(shop_type: Enums.SettlementType, settlment: Node2D, new_res: SettlementResource):
 	$CanvasLayer/UI/MenuUI.show()
 	var name_to_display = Data.SETTLEMENT_DATA[shop_type]['name']
 	$CanvasLayer/UI/MenuUI/SettlementMenu.setup(name_to_display, new_res)
 	current_settlement = settlment
-
+	
 func close_shop():
 	$CanvasLayer/UI/MenuUI.hide()
+
 
 func _on_settlement_menu_open_recruit_tab() -> void:
 	$CanvasLayer/UI/RecruitmentTab.setup()
 	$CanvasLayer/UI/RecruitmentTab.show()
-
 
 func _on_settlement_menu_open_shop_tab() -> void:
 	$CanvasLayer/UI/ShoppingTab.setup($MapObjects/Settlement)

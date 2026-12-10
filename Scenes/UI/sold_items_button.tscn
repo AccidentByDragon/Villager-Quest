@@ -37,3 +37,5 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "99"
 horizontal_alignment = 1
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

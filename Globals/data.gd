@@ -6,24 +6,24 @@ const CELL_SIZE = Vector2(TILE_SIZE, TILE_SIZE)
 const SETTLEMENT_DATA = {
 	Enums.SettlementType.VILLAGE: {
 		'name': 'village',
-		'map_texture': 'res://icon.svg',
-		'icon_texture': 'res://icon.svg',
+		'map_texture': preload('res://icon.svg'),
+		'icon_texture': preload('res://icon.svg'),
 		'is_shop': false,
 		'can_be_infested': false,
 		'buys': {
-			'bread':Enums.Resources.BREAD,
-			'meat': Enums.Resources.MEAT,
-			'wood':Enums.Resources.WOOD,
-			'ore':Enums.Resources.ORE
+			'Bread':Enums.Resources.BREAD,
+			'Meat': Enums.Resources.MEAT,
+			'Wood':Enums.Resources.WOOD,
+			'Ore':Enums.Resources.ORE
 		},
 		'sells': {
-			'metal':Enums.Resources.METAL
+			'Metal':Enums.Resources.METAL
 		},
 	},
 	Enums.SettlementType.MINE:{
 		'name': 'mine',
-		'map_texture': 'res://icon.svg',
-		'icon_texture': 'res://icon.svg',
+		'map_texture': preload('res://icon.svg'),
+		'icon_texture': preload('res://icon.svg'),
 		'is_shop': true,
 		'can_be_infested': true,
 		'buys': {
@@ -38,8 +38,8 @@ const SETTLEMENT_DATA = {
 	},
 	Enums.SettlementType.FOREST: {
 		'name': 'forest',
-		'map_texture': 'res://icon.svg',
-		'icon_texture': 'res://icon.svg',
+		'map_texture': preload('res://icon.svg'),
+		'icon_texture': preload('res://icon.svg'),
 		'is_shop': true,
 		'can_be_infested': true,
 		'buys': {
@@ -53,8 +53,8 @@ const SETTLEMENT_DATA = {
 	},
 	Enums.SettlementType.HUNTINGCAMP: {
 		'name': 'Hunting Camp',
-		'map_texture': 'res://icon.svg',
-		'icon_texture': 'res://icon.svg',
+		'map_texture': preload('res://icon.svg'),
+		'icon_texture': preload('res://icon.svg'),
 		'is_shop': true,
 		'can_be_infested': true,
 		'buys': {
@@ -68,14 +68,14 @@ const SETTLEMENT_DATA = {
 	},
 	Enums.SettlementType.FARM: {
 		'name': 'Farm',
-		'map_texture': 'res://icon.svg',
-		'icon_texture': 'res://icon.svg',
+		'map_texture': preload('res://icon.svg'),
+		'icon_texture': preload('res://icon.svg'),
 		'is_shop': true,
 		'can_be_infested': true,
 		'buys': {
-			'bread':Enums.Resources.BREAD,
-			'metal':Enums.Resources.METAL,
-			'wood':Enums.Resources.WOOD
+			'Bread':Enums.Resources.BREAD,
+			'Metal':Enums.Resources.METAL,
+			'Wood':Enums.Resources.WOOD
 		},
 		'sells': {
 			'food':Enums.Resources.GRAIN,
@@ -84,8 +84,8 @@ const SETTLEMENT_DATA = {
 	},
 	Enums.SettlementType.MILL: {
 		'name': 'Mill',
-		'map_texture': 'res://icon.svg',
-		'icon_texture': 'res://icon.svg',
+		'map_texture': preload('res://icon.svg'),
+		'icon_texture': preload('res://icon.svg'),
 		'is_shop': true,
 		'can_be_infested': true,
 		'buys': {
@@ -100,35 +100,57 @@ const SETTLEMENT_DATA = {
 }
 const RESOURCE_DATA={
 	Enums.Resources.BREAD:{
+		'icon': preload("res://icon.svg"),
 		'name': 'Bread',
-		'price': 0
+		'price': 5
 	},
 	Enums.Resources.MEAT:{
+		'icon': preload("res://icon.svg"),
 		'name': 'Meat',
-		'price': 0
+		'price': 10
 	},
 	Enums.Resources.ORE:{
+		'icon': preload("res://icon.svg"),
 		'name': 'Ore',
-		'price': 0
+		'price': 10
 	},
 	Enums.Resources.WOOD:{
+		'icon': preload("res://icon.svg"),
 		'name': 'Wood',
 		'price': 0
 	},
 	Enums.Resources.GRAIN:{
+		'icon': preload("res://icon.svg"),
 		'name': 'Grain',
 		'price': 0
 	},
 	Enums.Resources.METAL:{
+		'icon': preload("res://icon.svg"),
 		'name': 'Metal',
 		'price': 0
 	}
 }
 
+# Variables
 var available_adventurers = {
 	'adventurer 1': 'stats',
 	'adventurer 2': 'stats'
 }
+
+var current_party = {
+	
+}
+
+var inventory = {
+	'Gold': 100
+}
+
+func change_inventory(items: Enums.Resources, cost: int, amount: int):
+	if inventory.has(items):
+		inventory[items] += amount
+	else:
+		inventory.get_or_add(items, amount)
+	inventory['Gold'] -= cost
 
 func coord_to_tile_conversion(coords: Vector2i):
 	var coord_con = Vector2i(int(coords.x/TILE_SIZE), int(coords.y/TILE_SIZE))

@@ -397,6 +397,7 @@ layout_mode = 1
 
 [node name="Player_Overworld" parent="Characters" unique_id=407015143 instance=ExtResource("3_oomt2")]
 position = Vector2(1, 71)
+collision_mask = 2
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=616827129]
 
