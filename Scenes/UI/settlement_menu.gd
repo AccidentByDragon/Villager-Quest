@@ -1,7 +1,13 @@
 extends Control
 
+@export var res: SettlementResource
+
 signal open_shop_tab()
 signal open_recruit_tab()
+
+func setup(settlement_name: String, new_res: SettlementResource):
+	res = new_res
+	$VBoxContainer/ColorRect/VBoxContainer/Label.text = settlement_name
 
 func emit_recruit_tab():
 	open_recruit_tab.emit()

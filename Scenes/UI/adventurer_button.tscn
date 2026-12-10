@@ -1,16 +1,23 @@
 [gd_scene format=3 uid="uid://d33eo1gf2p02h"]
 
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_pbi30"]
+[ext_resource type="Script" uid="uid://dplbcrua1ooi0" path="res://Scenes/UI/adventurer_button.gd" id="1_pypdt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_00aus"]
 bg_color = Color(0.78431374, 0.09411765, 0.2509804, 1)
 
 [node name="adventurer_button" type="Button" unique_id=1659047322]
-offset_right = 8.0
+custom_minimum_size = Vector2(200, 400)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -4.0
+offset_right = 4.0
 offset_bottom = 8.0
+grow_horizontal = 2
+script = ExtResource("1_pypdt")
 
 [node name="Panel" type="Panel" parent="." unique_id=2027789740]
-custom_minimum_size = Vector2(200, 400)
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0

@@ -79,4 +79,4 @@ text = "Your Inventory:"
 [node name="InvenoryContainer" type="VBoxContainer" parent="ShopBG/ShopHBoxContainer/InventoryDisplayBG/InventoryDisplaySettlement" unique_id=1971062196]
 layout_mode = 2
 
-[connection signal="pressed" from="ShopBG/ShopHBoxContainer/ExitButton" to="." method="hide"]
+[connection signal="pressed" from="ShopBG/ShopHBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

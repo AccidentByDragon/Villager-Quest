@@ -402,5 +402,3 @@ position = Vector2(1, 71)
 
 [connection signal="open_recruit_tab" from="CanvasLayer/UI/MenuUI/SettlementMenu" to="." method="_on_settlement_menu_open_recruit_tab"]
 [connection signal="open_shop_tab" from="CanvasLayer/UI/MenuUI/SettlementMenu" to="." method="_on_settlement_menu_open_shop_tab"]
-[connection signal="player_entered" from="MapObjects/Settlement" to="." method="open_shop"]
-[connection signal="player_left" from="MapObjects/Settlement" to="." method="close_shop"]

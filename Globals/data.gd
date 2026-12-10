@@ -126,7 +126,8 @@ const RESOURCE_DATA={
 }
 
 var available_adventurers = {
-	
+	'adventurer 1': 'stats',
+	'adventurer 2': 'stats'
 }
 
 func coord_to_tile_conversion(coords: Vector2i):

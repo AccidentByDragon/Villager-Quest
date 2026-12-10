@@ -6,6 +6,7 @@ var astar_grid: AStarGrid2D
 var unit_selected: bool = false
 var current_id_path: Array[Vector2i]
 var currenty_selected_unit: Node2D
+var current_settlement: Node2D
 
 
 func _ready() -> void:
@@ -15,6 +16,12 @@ func _ready() -> void:
 	astar_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	astar_grid.update()
 	currenty_selected_unit = $Characters/Player_Overworld
+	for settlement in get_tree().get_nodes_in_group('Settlements'):
+		var settlement_res = SettlementResource.new()
+		settlement_res.setup()
+		settlement.setup(self, settlement_res)
+		# add Function to mark Settlement on Grid
+		
 
 
 
@@ -61,15 +68,20 @@ func generate_path(selected_unit: Node2D, target_pos: Vector2):
 		if id_path.is_empty() == false:
 			current_id_path = id_path
 
-func open_shop(_shop_type: Enums.SettlementType):
+func open_shop(shop_type: Enums.SettlementType, settlment: Node2D, new_res: SettlementResource):
 	$CanvasLayer/UI/MenuUI.show()
+	var name_to_display = Data.SETTLEMENT_DATA[shop_type]['name']
+	$CanvasLayer/UI/MenuUI/SettlementMenu.setup(name_to_display, new_res)
+	current_settlement = settlment
 
 func close_shop():
 	$CanvasLayer/UI/MenuUI.hide()
 
 func _on_settlement_menu_open_recruit_tab() -> void:
+	$CanvasLayer/UI/RecruitmentTab.setup()
 	$CanvasLayer/UI/RecruitmentTab.show()
 
 
 func _on_settlement_menu_open_shop_tab() -> void:
+	$CanvasLayer/UI/ShoppingTab.setup($MapObjects/Settlement)
 	$CanvasLayer/UI/ShoppingTab.show()
