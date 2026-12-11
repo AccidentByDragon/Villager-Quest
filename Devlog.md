@@ -31,4 +31,5 @@ begun work on this, currently largely works but has no representation in game cu
 Began creation of player UI, scenes largely done, need connecting to Data etc,
 connected most shop features and player UI to Data they need, now must decide how handle combat etc.
 ### Connect Shop Menus to settlement Enums
-largely finished just need to update the various menus when inventory changes, should be quick enough
+finished may need some adjustments like being able to see Gold in the Recruitment tab
+also perhaps replace the assets to look nicer, but for now its fine

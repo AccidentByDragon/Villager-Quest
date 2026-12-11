@@ -41,6 +41,7 @@ layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
+theme_override_constants/separation = 14
 
 [node name="ExitButton" type="Button" parent="ShopBG/ShopHBoxContainer" unique_id=895453541]
 layout_mode = 2

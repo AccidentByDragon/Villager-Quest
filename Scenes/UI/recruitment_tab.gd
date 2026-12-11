@@ -12,13 +12,11 @@ func setup():
 func _on_exit_button_pressed() -> void:
 	hide()
 	for button in $ColorRect/RecruitmentContainer/ScrollContainer/RecruitableTab.get_children():
-		if button.is_in_group('CreatedUI'):
-			button.queue_free()
+		button.queue_free()
 
 func update():
 	for button in $ColorRect/RecruitmentContainer/ScrollContainer/RecruitableTab.get_children():
-		if button.is_in_group('CreatedUI'):
-			button.queue_free()
+		button.queue_free()
 	for adventurer in Data.available_adventurers:
 		var new_adventurer_button = adventurer_tab_scene.instantiate()
 		new_adventurer_button.setup(adventurer, self)
