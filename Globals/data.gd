@@ -128,17 +128,39 @@ const RESOURCE_DATA={
 		'icon': preload("res://icon.svg"),
 		'name': 'Metal',
 		'price': 0
+	},
+	'Gold': {
+		'icon': preload("res://icon.svg"),
+		'name': 'Gold',
+		'price': 0
 	}
 }
 
 # Variables
 var available_adventurers = {
-	'adventurer 1': 'stats',
-	'adventurer 2': 'stats'
+	'adventurer 1': {
+		'icon': preload("res://icon.svg"),
+		'stats':{
+			Enums.Stats.ATTACK: 0,
+			Enums.Stats.DEFENSE: 0,
+			Enums.Stats.HITPOINTS: 0,
+			Enums.Stats.MAGIC: 0,
+			Enums.Stats.SPEED: 0,
+			}
+		},
+	'adventurer 2': {
+		'icon': preload("res://icon.svg"),
+		'stats':{
+			Enums.Stats.ATTACK: 0,
+			Enums.Stats.DEFENSE: 0,
+			Enums.Stats.HITPOINTS: 0,
+			Enums.Stats.MAGIC: 0,
+			Enums.Stats.SPEED: 0,
+			}
+		},
 }
 
 var current_party = {
-	
 }
 
 var inventory = {
@@ -151,6 +173,11 @@ func change_inventory(items: Enums.Resources, cost: int, amount: int):
 	else:
 		inventory.get_or_add(items, amount)
 	inventory['Gold'] -= cost
+
+func change_party(party: Dictionary, added_adventurer_name, added_adventurer, cost:int):
+	party.get_or_add(added_adventurer_name, added_adventurer)
+	inventory['Gold'] -= cost
+
 
 func coord_to_tile_conversion(coords: Vector2i):
 	var coord_con = Vector2i(int(coords.x/TILE_SIZE), int(coords.y/TILE_SIZE))

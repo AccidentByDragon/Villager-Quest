@@ -3,8 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://crxa14biddb0b" path="res://Assets/graphics/tilesets/TileLayerBase.png" id="1_tyhdq"]
 [ext_resource type="Script" uid="uid://d0ilfaauc48y1" path="res://Scenes/levels/overworld.gd" id="1_umsbu"]
 [ext_resource type="PackedScene" uid="uid://vr6hedttrdyh" path="res://Scenes/objects/settlement.tscn" id="2_umsbu"]
+[ext_resource type="Theme" uid="uid://b2wppyjy2oqwd" path="res://Assets/themes/new_theme.tres" id="3_25v06"]
 [ext_resource type="PackedScene" uid="uid://bc7wt1doshnt2" path="res://Scenes/UI/settlement_menu.tscn" id="3_gb46l"]
 [ext_resource type="PackedScene" uid="uid://cp5auybdq68c1" path="res://Scenes/characters/player_overworld.tscn" id="3_oomt2"]
+[ext_resource type="PackedScene" uid="uid://bu8yglr5oifc2" path="res://Scenes/UI/player_ui.tscn" id="3_sywwf"]
 [ext_resource type="PackedScene" uid="uid://gsx42j5f1wei" path="res://Scenes/UI/recruitment_tab.tscn" id="4_kj5h7"]
 [ext_resource type="PackedScene" uid="uid://clwjk0osj4fh1" path="res://Scenes/UI/shopping_tab.tscn" id="5_sywwf"]
 
@@ -372,14 +374,25 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="MenuUI" type="Control" parent="CanvasLayer/UI" unique_id=832200501]
-visible = false
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
 grow_vertical = 2
 
-[node name="SettlementMenu" parent="CanvasLayer/UI/MenuUI" unique_id=110660490 instance=ExtResource("3_gb46l")]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/MenuUI" unique_id=1919638548]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+theme = ExtResource("3_25v06")
+theme_override_constants/separation = 20
+
+[node name="Player_ui" parent="CanvasLayer/UI/MenuUI/VBoxContainer" unique_id=1809073251 instance=ExtResource("3_sywwf")]
+layout_mode = 2
+
+[node name="SettlementMenu" parent="CanvasLayer/UI/MenuUI/VBoxContainer" unique_id=110660490 instance=ExtResource("3_gb46l")]
+layout_mode = 2
 
 [node name="ShoppingTab" parent="CanvasLayer/UI" unique_id=1102426872 instance=ExtResource("5_sywwf")]
 visible = false
@@ -401,5 +414,6 @@ collision_mask = 2
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=616827129]
 
-[connection signal="open_recruit_tab" from="CanvasLayer/UI/MenuUI/SettlementMenu" to="." method="_on_settlement_menu_open_recruit_tab"]
-[connection signal="open_shop_tab" from="CanvasLayer/UI/MenuUI/SettlementMenu" to="." method="_on_settlement_menu_open_shop_tab"]
+[connection signal="close_settlement_tab" from="CanvasLayer/UI/MenuUI/VBoxContainer/SettlementMenu" to="." method="_on_settlement_menu_close_settlement_tab"]
+[connection signal="open_recruit_tab" from="CanvasLayer/UI/MenuUI/VBoxContainer/SettlementMenu" to="." method="_on_settlement_menu_open_recruit_tab"]
+[connection signal="open_shop_tab" from="CanvasLayer/UI/MenuUI/VBoxContainer/SettlementMenu" to="." method="_on_settlement_menu_open_shop_tab"]

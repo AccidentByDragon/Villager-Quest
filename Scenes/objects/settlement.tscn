@@ -27,4 +27,3 @@ collision_layer = 0
 shape = SubResource("RectangleShape2D_00aus")
 
 [connection signal="body_entered" from="Player_Detection" to="." method="_on_player_detection_body_entered"]
-[connection signal="body_exited" from="Player_Detection" to="." method="_on_player_detection_body_exited"]

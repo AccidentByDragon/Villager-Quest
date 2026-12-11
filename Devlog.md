@@ -24,3 +24,11 @@ Began process of connecting settlement shops to UI, but have stumbled upon an is
 Otherwise this is done for item purchasing.
 ### Create Inventory System
 begun work on this, currently largely works but has no representation in game currently, need to sort out control nodes to show the inventory to the player ingame, perhaps worth making a UI for the game in general while doing this.
+
+
+## 11/12
+### Player UI
+Began creation of player UI, scenes largely done, need connecting to Data etc,
+connected most shop features and player UI to Data they need, now must decide how handle combat etc.
+### Connect Shop Menus to settlement Enums
+largely finished just need to update the various menus when inventory changes, should be quick enough

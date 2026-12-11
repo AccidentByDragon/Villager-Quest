@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://be1ldqn6r2u3t"]
+
+[ext_resource type="Script" uid="uid://ccy65bn1caenc" path="res://Scenes/UI/item_display.gd" id="1_ii3kq"]
+
+[node name="Item_display" type="Panel" unique_id=566878509]
+custom_minimum_size = Vector2(150, 200)
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ii3kq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=128217866]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 54.0
+grow_horizontal = 2
+
+[node name="Item_icon" type="TextureRect" parent="VBoxContainer" unique_id=1845540947]
+layout_mode = 2
+
+[node name="Item_name" type="Label" parent="VBoxContainer" unique_id=171738022]
+layout_mode = 2
+text = "placeholder"
+
+[node name="Item_amount" type="Label" parent="VBoxContainer" unique_id=2082701583]
+layout_mode = 2
+text = "placeholder"

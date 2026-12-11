@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cg5nsmmupjjfq"]
+
+[ext_resource type="Theme" uid="uid://b2wppyjy2oqwd" path="res://Assets/themes/new_theme.tres" id="1_gt2rd"]
+[ext_resource type="Script" uid="uid://bhfam8wdtc3ga" path="res://Scenes/UI/buy_items_button.gd" id="2_gt2rd"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="3_8rm33"]
+
+[node name="buy_items_button" type="Button" unique_id=798848529 groups=["CreatedUI"]]
+custom_minimum_size = Vector2(100, 130)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -4.0
+offset_right = 4.0
+offset_bottom = 8.0
+grow_horizontal = 2
+theme = ExtResource("1_gt2rd")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+script = ExtResource("2_gt2rd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1812842447]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="item_icon" type="TextureRect" parent="VBoxContainer" unique_id=211602698]
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_8rm33")
+
+[node name="item_name" type="Label" parent="VBoxContainer" unique_id=1600351556]
+layout_mode = 2
+text = "placeholder"
+horizontal_alignment = 1
+
+[node name="item_cost" type="Label" parent="VBoxContainer" unique_id=870359677]
+layout_mode = 2
+text = "99"
+horizontal_alignment = 1
+
+[node name="SpinBox" type="SpinBox" parent="VBoxContainer" unique_id=1572061117]
+layout_mode = 2
+min_value = 1.0
+max_value = 99.0
+value = 1.0
+rounded = true
+update_on_text_changed = true
+custom_arrow_step = 1.0
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
+[connection signal="value_changed" from="VBoxContainer/SpinBox" to="." method="_on_spin_box_value_changed"]

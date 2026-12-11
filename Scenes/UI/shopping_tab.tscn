@@ -1,6 +1,19 @@
 [gd_scene format=3 uid="uid://clwjk0osj4fh1"]
 
 [ext_resource type="Script" uid="uid://txbdme1x3qbi" path="res://Scenes/UI/shopping_tab.gd" id="1_qa6hr"]
+[ext_resource type="Theme" uid="uid://b2wppyjy2oqwd" path="res://Assets/themes/new_theme.tres" id="2_iirrk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m4mmx"]
+bg_color = Color(0.6901961, 0.07058824, 0.23137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qlj28"]
+bg_color = Color(0.4509804, 0.02745098, 0.14117648, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_he2nt"]
+bg_color = Color(0.9137255, 0.14901961, 0.32941177, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5nvys"]
+bg_color = Color(0.9137255, 0.14901961, 0.32941177, 1)
 
 [node name="ShoppingTab" type="Control" unique_id=1102426872]
 layout_mode = 3
@@ -32,6 +45,11 @@ grow_horizontal = 2
 [node name="ExitButton" type="Button" parent="ShopBG/ShopHBoxContainer" unique_id=895453541]
 layout_mode = 2
 size_flags_vertical = 0
+theme = ExtResource("2_iirrk")
+theme_override_styles/normal = SubResource("StyleBoxFlat_m4mmx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qlj28")
+theme_override_styles/hover = SubResource("StyleBoxFlat_he2nt")
+theme_override_styles/focus = SubResource("StyleBoxFlat_5nvys")
 text = "Exit"
 
 [node name="ShopDisplayBG" type="ColorRect" parent="ShopBG/ShopHBoxContainer" unique_id=286694166]
@@ -50,14 +68,25 @@ grow_horizontal = 2
 layout_mode = 2
 text = "Buying:"
 
-[node name="BuyingContainer" type="VBoxContainer" parent="ShopBG/ShopHBoxContainer/ShopDisplayBG/ShopDisplaySettlement" unique_id=1536893895]
+[node name="ScrollBuy" type="ScrollContainer" parent="ShopBG/ShopHBoxContainer/ShopDisplayBG/ShopDisplaySettlement" unique_id=1321945739]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_iirrk")
+
+[node name="BuyingContainer" type="VBoxContainer" parent="ShopBG/ShopHBoxContainer/ShopDisplayBG/ShopDisplaySettlement/ScrollBuy" unique_id=1536893895]
 layout_mode = 2
 
 [node name="SaleLabel" type="Label" parent="ShopBG/ShopHBoxContainer/ShopDisplayBG/ShopDisplaySettlement" unique_id=1597274129]
 layout_mode = 2
 text = "Sells:"
 
-[node name="SellingContainer" type="VBoxContainer" parent="ShopBG/ShopHBoxContainer/ShopDisplayBG/ShopDisplaySettlement" unique_id=1468899527]
+[node name="ScrollSell" type="ScrollContainer" parent="ShopBG/ShopHBoxContainer/ShopDisplayBG/ShopDisplaySettlement" unique_id=1788506213]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SellingContainer" type="VBoxContainer" parent="ShopBG/ShopHBoxContainer/ShopDisplayBG/ShopDisplaySettlement/ScrollSell" unique_id=1468899527]
 layout_mode = 2
 
 [node name="InventoryDisplayBG" type="ColorRect" parent="ShopBG/ShopHBoxContainer" unique_id=176836408]
@@ -76,7 +105,7 @@ grow_horizontal = 2
 layout_mode = 2
 text = "Your Inventory:"
 
-[node name="InvenoryContainer" type="VBoxContainer" parent="ShopBG/ShopHBoxContainer/InventoryDisplayBG/InventoryDisplaySettlement" unique_id=1971062196]
+[node name="InventoryContainer" type="VBoxContainer" parent="ShopBG/ShopHBoxContainer/InventoryDisplayBG/InventoryDisplaySettlement" unique_id=1971062196]
 layout_mode = 2
 
 [connection signal="pressed" from="ShopBG/ShopHBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

@@ -2,10 +2,23 @@
 
 [ext_resource type="Script" uid="uid://c7fqo3ywc4hpb" path="res://Scenes/UI/settlement_menu.gd" id="1_3mon0"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_s01qe"]
+[ext_resource type="Theme" uid="uid://b2wppyjy2oqwd" path="res://Assets/themes/new_theme.tres" id="3_m4mmx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_upjut"]
+bg_color = Color(0.6887142, 0.07186156, 0.23172975, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mkug6"]
+bg_color = Color(0.4509804, 0.02745098, 0.14117648, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rqoal"]
+bg_color = Color(0.9137255, 0.14901961, 0.32941177, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mcxyg"]
+bg_color = Color(0.9137255, 0.14901961, 0.32941177, 1)
 
 [node name="SettlementMenu" type="Control" unique_id=110660490]
+custom_minimum_size = Vector2(0, 400)
 layout_mode = 3
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -40,11 +53,23 @@ text = "Settlment Name"
 
 [node name="RecruitButton" type="Button" parent="VBoxContainer/ColorRect/VBoxContainer" unique_id=1571582715]
 layout_mode = 2
+theme = ExtResource("3_m4mmx")
 text = "Recruit"
 
 [node name="ShopButton" type="Button" parent="VBoxContainer/ColorRect/VBoxContainer" unique_id=1155832700]
 layout_mode = 2
+theme = ExtResource("3_m4mmx")
 text = "Shop"
+
+[node name="ExitButton" type="Button" parent="VBoxContainer/ColorRect/VBoxContainer" unique_id=1286616539]
+layout_mode = 2
+theme = ExtResource("3_m4mmx")
+theme_override_styles/normal = SubResource("StyleBoxFlat_upjut")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mkug6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rqoal")
+theme_override_styles/focus = SubResource("StyleBoxFlat_mcxyg")
+text = "Exit Settlement"
 
 [connection signal="pressed" from="VBoxContainer/ColorRect/VBoxContainer/RecruitButton" to="." method="emit_recruit_tab"]
 [connection signal="pressed" from="VBoxContainer/ColorRect/VBoxContainer/ShopButton" to="." method="emit_shop_tab"]
+[connection signal="pressed" from="VBoxContainer/ColorRect/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

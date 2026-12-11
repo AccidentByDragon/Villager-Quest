@@ -1,6 +1,19 @@
 [gd_scene format=3 uid="uid://gsx42j5f1wei"]
 
 [ext_resource type="Script" uid="uid://w5kek4n3w5ey" path="res://Scenes/UI/recruitment_tab.gd" id="1_em8ni"]
+[ext_resource type="Theme" uid="uid://b2wppyjy2oqwd" path="res://Assets/themes/new_theme.tres" id="2_em8ni"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k2rj0"]
+bg_color = Color(0.6901961, 0.07058824, 0.23137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ul453"]
+bg_color = Color(0.4509804, 0.02745098, 0.14117648, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mw8fq"]
+bg_color = Color(0.9137255, 0.14901961, 0.32941177, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iirrk"]
+bg_color = Color(0.9137255, 0.14901961, 0.32941177, 1)
 
 [node name="RecruitmentTab" type="Control" unique_id=1102426872]
 layout_mode = 3
@@ -29,13 +42,23 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 31.0
 grow_horizontal = 2
+theme = ExtResource("2_em8ni")
 
 [node name="ExitButton" type="Button" parent="ColorRect/RecruitmentContainer" unique_id=1592943620]
 layout_mode = 2
 size_flags_vertical = 0
+theme = ExtResource("2_em8ni")
+theme_override_styles/normal = SubResource("StyleBoxFlat_k2rj0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ul453")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mw8fq")
+theme_override_styles/focus = SubResource("StyleBoxFlat_iirrk")
 text = "Exit"
 
-[node name="RecruitableTab" type="HBoxContainer" parent="ColorRect/RecruitmentContainer" unique_id=1841073600]
+[node name="ScrollContainer" type="ScrollContainer" parent="ColorRect/RecruitmentContainer" unique_id=32640475]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 2
+
+[node name="RecruitableTab" type="HBoxContainer" parent="ColorRect/RecruitmentContainer/ScrollContainer" unique_id=1841073600]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1

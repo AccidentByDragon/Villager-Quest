@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://diupllqfnaini"]
+
+[ext_resource type="Script" uid="uid://celj7plxnpp0x" path="res://Scenes/UI/adventurer_display.gd" id="1_e6j6f"]
+
+[node name="adventurer_display" type="Panel" unique_id=596412198]
+custom_minimum_size = Vector2(150, 300)
+script = ExtResource("1_e6j6f")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1098063111]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -64.0
+offset_right = 64.0
+offset_bottom = 128.0
+grow_horizontal = 2
+
+[node name="Adventurer_Image" type="TextureRect" parent="VBoxContainer" unique_id=834504429]
+layout_mode = 2
+
+[node name="Attack_stat" type="Label" parent="VBoxContainer" unique_id=775557442]
+layout_mode = 2
+
+[node name="Defense_stat" type="Label" parent="VBoxContainer" unique_id=657327247]
+layout_mode = 2
+
+[node name="HP_stat" type="Label" parent="VBoxContainer" unique_id=2084702157]
+layout_mode = 2
+
+[node name="Magic_stat" type="Label" parent="VBoxContainer" unique_id=152339533]
+layout_mode = 2
+
+[node name="Speed_stat" type="Label" parent="VBoxContainer" unique_id=999653663]
+layout_mode = 2

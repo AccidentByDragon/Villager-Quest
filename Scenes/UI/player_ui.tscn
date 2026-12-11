@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://bu8yglr5oifc2"]
+
+[ext_resource type="Script" uid="uid://bp753cy5o1ipw" path="res://Scenes/UI/player_ui.gd" id="1_7jiju"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_xnwvs"]
+[ext_resource type="Theme" uid="uid://b2wppyjy2oqwd" path="res://Assets/themes/new_theme.tres" id="2_t3flm"]
+
+[sub_resource type="Theme" id="Theme_xnwvs"]
+
+[sub_resource type="Theme" id="Theme_7jiju"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t3flm"]
+bg_color = Color(0.6901961, 0.07058824, 0.23137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8n2hl"]
+bg_color = Color(0.4509804, 0.02745098, 0.14117648, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c4arg"]
+bg_color = Color(0.9137255, 0.14901961, 0.32941177, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_deklj"]
+bg_color = Color(0.9137255, 0.14901961, 0.32941177, 1)
+
+[sub_resource type="Theme" id="Theme_t3flm"]
+
+[node name="Player_ui" type="HBoxContainer" unique_id=1809073251]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 10
+script = ExtResource("1_7jiju")
+
+[node name="MM_BG" type="Panel" parent="." unique_id=87773418]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+theme = SubResource("Theme_xnwvs")
+
+[node name="MainMenu_Button" type="Button" parent="MM_BG" unique_id=332995901]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_t3flm")
+icon = ExtResource("1_xnwvs")
+icon_alignment = 1
+
+[node name="Inv_BG" type="Panel" parent="." unique_id=1840312337]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+theme = SubResource("Theme_7jiju")
+
+[node name="Inventory_Button" type="Button" parent="Inv_BG" unique_id=1401716312]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_t3flm")
+icon = ExtResource("1_xnwvs")
+icon_alignment = 1
+
+[node name="InventoryScreen" type="ScrollContainer" parent="Inv_BG" unique_id=18499638]
+visible = false
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Inv_BG/InventoryScreen" unique_id=946385402]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+
+[node name="ExitButtonInventory" type="Button" parent="Inv_BG/InventoryScreen/VBoxContainer" unique_id=681052692]
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("2_t3flm")
+theme_override_styles/normal = SubResource("StyleBoxFlat_t3flm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8n2hl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c4arg")
+theme_override_styles/focus = SubResource("StyleBoxFlat_deklj")
+text = "Exit"
+
+[node name="InventContainer" type="VBoxContainer" parent="Inv_BG/InventoryScreen/VBoxContainer" unique_id=948229630]
+layout_mode = 2
+
+[node name="Party_BG" type="Panel" parent="." unique_id=78432157]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+theme = SubResource("Theme_t3flm")
+
+[node name="Party_Button" type="Button" parent="Party_BG" unique_id=1759262588]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_t3flm")
+icon = ExtResource("1_xnwvs")
+icon_alignment = 1
+
+[node name="PartyScreen" type="ScrollContainer" parent="Party_BG" unique_id=1218803061]
+visible = false
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Party_BG/PartyScreen" unique_id=1861319541]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+
+[node name="ExitButtonParty" type="Button" parent="Party_BG/PartyScreen/VBoxContainer" unique_id=221365827]
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("2_t3flm")
+theme_override_styles/normal = SubResource("StyleBoxFlat_t3flm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8n2hl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c4arg")
+theme_override_styles/focus = SubResource("StyleBoxFlat_deklj")
+text = "Exit"
+
+[node name="PartyContainer" type="VBoxContainer" parent="Party_BG/PartyScreen/VBoxContainer" unique_id=1846421884]
+layout_mode = 2
+
+[connection signal="pressed" from="MM_BG/MainMenu_Button" to="." method="open_mm"]
+[connection signal="pressed" from="Inv_BG/Inventory_Button" to="." method="_on_inventory_button_pressed"]
+[connection signal="pressed" from="Inv_BG/InventoryScreen/VBoxContainer/ExitButtonInventory" to="." method="_on_exit_button_inventory_pressed"]
+[connection signal="pressed" from="Party_BG/Party_Button" to="." method="_on_party_button_pressed"]
+[connection signal="pressed" from="Party_BG/PartyScreen/VBoxContainer/ExitButtonParty" to="." method="_on_exit_button_party_pressed"]
