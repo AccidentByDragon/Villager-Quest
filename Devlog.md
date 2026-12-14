@@ -33,3 +33,8 @@ connected most shop features and player UI to Data they need, now must decide ho
 ### Connect Shop Menus to settlement Enums
 finished may need some adjustments like being able to see Gold in the Recruitment tab
 also perhaps replace the assets to look nicer, but for now its fine
+
+## 14/12
+### Adventurer Generation
+Inorder to start making the battle scene I want to first make an adventurer generation system,
+for the battle system i need to know what to represent and how.

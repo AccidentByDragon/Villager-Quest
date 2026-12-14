@@ -33,3 +33,6 @@ layout_mode = 2
 
 [node name="Speed_stat" type="Label" parent="VBoxContainer" unique_id=999653663]
 layout_mode = 2
+
+[node name="Wage_label" type="Label" parent="VBoxContainer" unique_id=1207302766]
+layout_mode = 2

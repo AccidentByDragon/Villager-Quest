@@ -24,6 +24,8 @@ func _ready() -> void:
 	astar_grid.cell_size = Data.CELL_SIZE
 	astar_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	astar_grid.update()
+	while Data.available_adventurers.values().size() < 3:
+		Data.generate_adventurer()
 	currenty_selected_unit = $Characters/Player_Overworld
 	current_state = Enums.PlayerState.SETTLEMENT
 	for settlement in get_tree().get_nodes_in_group('Settlements'):
@@ -36,7 +38,7 @@ func _ready() -> void:
 		# this will do for now but we need a solution if we want Random generation
 		
 		# add Function to mark Settlement on Grid
-		
+
 
 func _physics_process(_delta: float) -> void:
 	if current_state == Enums.PlayerState.ACTIVE or current_state == Enums.PlayerState.RESTING:

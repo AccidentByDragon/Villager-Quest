@@ -135,29 +135,24 @@ const RESOURCE_DATA={
 		'price': 0
 	}
 }
+const ADVENTURER_NAMES = [
+	'Bob',
+	'Steve',
+	'Greg'
+]
+const ADVENTURER_ICONS = [
+	preload("res://icon.svg")
+]
 
+const STATS_DATA = {
+	Enums.Stats.ATTACK : 'Attack',
+	Enums.Stats.DEFENSE : 'Defence',
+	Enums.Stats.HITPOINTS: 'Hitpoints',
+	Enums.Stats.MAGIC: 'Magic',
+	Enums.Stats.SPEED: 'Speed'
+}
 # Variables
 var available_adventurers = {
-	'adventurer 1': {
-		'icon': preload("res://icon.svg"),
-		'stats':{
-			Enums.Stats.ATTACK: 0,
-			Enums.Stats.DEFENSE: 0,
-			Enums.Stats.HITPOINTS: 0,
-			Enums.Stats.MAGIC: 0,
-			Enums.Stats.SPEED: 0,
-			}
-		},
-	'adventurer 2': {
-		'icon': preload("res://icon.svg"),
-		'stats':{
-			Enums.Stats.ATTACK: 0,
-			Enums.Stats.DEFENSE: 0,
-			Enums.Stats.HITPOINTS: 0,
-			Enums.Stats.MAGIC: 0,
-			Enums.Stats.SPEED: 0,
-			}
-		},
 }
 
 var current_party = {
@@ -167,6 +162,7 @@ var inventory = {
 	'Gold': 100
 }
 
+# functions
 func change_inventory(items: Enums.Resources, cost: int, amount: int):
 	if inventory.has(items):
 		inventory[items] += amount
@@ -178,6 +174,41 @@ func change_party(party: Dictionary, added_adventurer_name, added_adventurer, co
 	party.get_or_add(added_adventurer_name, added_adventurer)
 	inventory['Gold'] -= cost
 
+func generate_adventurer():
+	# Needs to generate and keep track of stats
+	# Track appearance
+	# Set a recruit cost and wage
+	var new_wage = randi_range(3, 6)
+	var new_cost = new_wage * 10
+	var stats_total = 30
+	var stats_array = []
+	stat_generation(stats_total, stats_array)
+	#for i in stats_array:
+		#new_wage += i
+	#new_wage = new_wage/ stats_array.size()
+	# the above does work, but it makes adventurers very pricey
+	var adventurer = {
+		'icon' : ADVENTURER_ICONS.pick_random(),
+		'stats' : {
+			Enums.Stats.ATTACK : stats_array.pop_front(),
+			Enums.Stats.DEFENSE : stats_array.pop_front(),
+			Enums.Stats.HITPOINTS : stats_array.pop_front() * 10,
+			Enums.Stats.MAGIC : stats_array.pop_front(),
+			Enums.Stats.SPEED : stats_array.pop_front()
+		},
+		'cost' : new_cost,
+		'wage' : new_wage
+	}
+	available_adventurers.get_or_add(ADVENTURER_NAMES.pick_random(), adventurer)
+
+func stat_generation(total: int, stat_array: Array):
+		while stat_array.size() < 5:
+			if total > 4:
+				var temp_stat = randi_range(4,6) + randi_range(0,2)
+				stat_array.append(temp_stat)
+				total -= temp_stat
+			else:
+				stat_array.append(total)
 
 func coord_to_tile_conversion(coords: Vector2i):
 	var coord_con = Vector2i(int(coords.x/TILE_SIZE), int(coords.y/TILE_SIZE))

@@ -24,21 +24,28 @@ anchor_right = 0.5
 offset_left = -69.5
 offset_top = 10.0
 offset_right = 69.5
-offset_bottom = 259.0
+offset_bottom = 223.0
 grow_horizontal = 2
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=664920056]
 layout_mode = 2
 texture = ExtResource("1_pbi30")
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=625367278]
+[node name="Name_label" type="Label" parent="VBoxContainer" unique_id=625367278]
 layout_mode = 2
 text = "Adventurer Name"
 
-[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer" unique_id=1689162475]
+[node name="Stats_display" type="RichTextLabel" parent="VBoxContainer" unique_id=1689162475]
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_vertical = 3
-text = "fill
-"
+
+[node name="Cost_label" type="Label" parent="VBoxContainer" unique_id=1920257175]
+layout_mode = 2
+text = "cost"
+
+[node name="Wage_label" type="Label" parent="VBoxContainer" unique_id=1883423183]
+layout_mode = 2
+text = "wage"
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]
