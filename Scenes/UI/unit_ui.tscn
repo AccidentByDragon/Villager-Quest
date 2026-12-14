@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cm8u1xobv8xew"]
+
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_ilktu"]
+[ext_resource type="Texture2D" uid="uid://earganypv4nf" path="res://Assets/graphics/sprites/UI/PlaceHolderTextureBarOver.png" id="2_3gbum"]
+[ext_resource type="Script" uid="uid://bnjifqaptf1lu" path="res://Scenes/UI/unit_ui.gd" id="2_vmt8i"]
+[ext_resource type="Texture2D" uid="uid://dxiuhly142hek" path="res://Assets/graphics/sprites/UI/PlaceHolderTextureBarProgress.png" id="3_5sddo"]
+[ext_resource type="Texture2D" uid="uid://8moa8bflfl0e" path="res://Assets/graphics/sprites/UI/PlaceHolderTextureBarunder.png" id="4_5sddo"]
+
+[node name="unit_ui" type="TextureRect" unique_id=974137301]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -9.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ilktu")
+stretch_mode = 3
+script = ExtResource("2_vmt8i")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=611283396]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = 56.0
+offset_right = 50.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Healthbar" type="TextureProgressBar" parent="VBoxContainer" unique_id=1718258800]
+custom_minimum_size = Vector2(100, 10)
+layout_mode = 2
+value = 50.0
+rounded = true
+nine_patch_stretch = true
+texture_under = ExtResource("2_3gbum")
+texture_progress = ExtResource("3_5sddo")
+
+[node name="ExpBar" type="TextureProgressBar" parent="VBoxContainer" unique_id=820238242]
+custom_minimum_size = Vector2(100, 10)
+layout_mode = 2
+rounded = true
+nine_patch_stretch = true
+texture_under = ExtResource("4_5sddo")
+texture_progress = ExtResource("2_3gbum")

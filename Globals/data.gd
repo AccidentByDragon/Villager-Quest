@@ -172,6 +172,8 @@ func change_inventory(items: Enums.Resources, cost: int, amount: int):
 
 func change_party(party: Dictionary, added_adventurer_name, added_adventurer, cost:int):
 	party.get_or_add(added_adventurer_name, added_adventurer)
+	party[added_adventurer_name]['current hp'] = party[added_adventurer_name]['stats'][Enums.Stats.HITPOINTS]
+	party[added_adventurer_name]['max hp'] = party[added_adventurer_name]['stats'][Enums.Stats.HITPOINTS]
 	inventory['Gold'] -= cost
 
 func generate_adventurer():
@@ -196,6 +198,9 @@ func generate_adventurer():
 			Enums.Stats.MAGIC : stats_array.pop_front(),
 			Enums.Stats.SPEED : stats_array.pop_front()
 		},
+		'current hp': 0,
+		'max hp': 0,
+		'exp': 0,
 		'cost' : new_cost,
 		'wage' : new_wage
 	}

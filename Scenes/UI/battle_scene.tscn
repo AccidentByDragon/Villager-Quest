@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d3mixdju50ow5"]
 
+[ext_resource type="Script" uid="uid://btjgh6bf3ch4f" path="res://Scenes/UI/battle_scene.gd" id="1_rud8b"]
 [ext_resource type="Theme" uid="uid://b2wppyjy2oqwd" path="res://Assets/themes/new_theme.tres" id="1_x1u45"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cnbk2"]
@@ -21,25 +22,36 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_rud8b")
 
-[node name="battle_menu" type="ColorRect" parent="." unique_id=1579792271]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1756967579]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -388.0
+offset_top = -232.0
+offset_right = 388.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 200
+
+[node name="player_unit_container" type="VBoxContainer" parent="HBoxContainer" unique_id=1826549664]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="battle_menu" type="ColorRect" parent="HBoxContainer" unique_id=1579792271]
 show_behind_parent = true
 custom_minimum_size = Vector2(120, 220)
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -60.0
-offset_top = -280.0
-offset_right = 60.0
-offset_bottom = -60.0
-grow_horizontal = 2
-grow_vertical = 0
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 color = Color(0.79562986, 0.63686067, 0.18196395, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="battle_menu" unique_id=1760497052]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/battle_menu" unique_id=1760497052]
 custom_minimum_size = Vector2(100, 200)
 layout_mode = 1
 anchors_preset = 7
@@ -54,7 +66,7 @@ offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="attack_battle_scene" type="Button" parent="battle_menu/VBoxContainer" unique_id=1288707626]
+[node name="attack_battle_scene" type="Button" parent="HBoxContainer/battle_menu/VBoxContainer" unique_id=1288707626]
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("1_x1u45")
@@ -65,7 +77,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
 text = "Attack
 "
 
-[node name="defend_battle_scene" type="Button" parent="battle_menu/VBoxContainer" unique_id=831396538]
+[node name="defend_battle_scene" type="Button" parent="HBoxContainer/battle_menu/VBoxContainer" unique_id=831396538]
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("1_x1u45")
@@ -75,7 +87,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
 theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
 text = "Defend"
 
-[node name="skill_battle_scene" type="Button" parent="battle_menu/VBoxContainer" unique_id=2044990943]
+[node name="skill_battle_scene" type="Button" parent="HBoxContainer/battle_menu/VBoxContainer" unique_id=2044990943]
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("1_x1u45")
@@ -85,7 +97,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
 theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
 text = "Use Skill"
 
-[node name="inventory_battle_scene" type="Button" parent="battle_menu/VBoxContainer" unique_id=1774548643]
+[node name="inventory_battle_scene" type="Button" parent="HBoxContainer/battle_menu/VBoxContainer" unique_id=1774548643]
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("1_x1u45")
@@ -96,7 +108,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
 text = "Inventory
 "
 
-[node name="escape_battle_scene" type="Button" parent="battle_menu/VBoxContainer" unique_id=257559227]
+[node name="escape_battle_scene" type="Button" parent="HBoxContainer/battle_menu/VBoxContainer" unique_id=257559227]
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("1_x1u45")
@@ -106,3 +118,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
 theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
 text = "Flee
 "
+
+[node name="enemy_unit_container" type="VBoxContainer" parent="HBoxContainer" unique_id=2072247106]
+layout_mode = 2
+theme_override_constants/separation = 40

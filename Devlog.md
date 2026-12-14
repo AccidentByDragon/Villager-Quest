@@ -38,3 +38,11 @@ also perhaps replace the assets to look nicer, but for now its fine
 ### Adventurer Generation
 Inorder to start making the battle scene I want to first make an adventurer generation system,
 for the battle system i need to know what to represent and how.
+
+have set up a system that is fine for now, though i will likely return to it to fine tune it later
+### Battle Scene
+Began creation of initial battle scene, represented as a UI element i may change my mind later on how to do the system
+### Main Scene
+experimented a bit with placing the game inside a viewport in the main scene, while it is doable i want to look up more info
+on how viewports work before i commit to that, for now the main scene is a basic node thats the parent of the overworld
+later i can change this and expermiment more.

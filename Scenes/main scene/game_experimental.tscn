@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cm0dubg42kcp4"]
+
+[ext_resource type="PackedScene" uid="uid://blssvmg60kdnq" path="res://Scenes/levels/overworld.tscn" id="1_tf4cl"]
+
+[node name="Game" type="Node" unique_id=579545079]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1702561520]
+
+[node name="Overworld" parent="." unique_id=2063484642 instance=ExtResource("1_tf4cl")]

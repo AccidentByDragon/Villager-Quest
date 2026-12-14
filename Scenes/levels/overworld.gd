@@ -87,9 +87,13 @@ func generate_path(selected_unit: Node2D, target_pos: Vector2):
 func open_shop(shop_type: Enums.SettlementType, settlment: Node2D, new_res: SettlementResource):
 	current_state = Enums.PlayerState.SETTLEMENT
 	current_settlement = settlment
-	$CanvasLayer/UI/MenuUI.show()
+	$CanvasLayer/UI/MenuUI/VBoxContainer/SettlementMenu.show()
 	var name_to_display = Data.SETTLEMENT_DATA[shop_type]['name']
 	$CanvasLayer/UI/MenuUI/VBoxContainer/SettlementMenu.setup(name_to_display, new_res)
+
+func start_battle():
+	$CanvasLayer/UI/battle_scene.setup_battle()
+	$CanvasLayer/UI/battle_scene.show()
 
 func _on_settlement_menu_open_recruit_tab() -> void:
 	$CanvasLayer/UI/RecruitmentTab.setup()
@@ -100,5 +104,5 @@ func _on_settlement_menu_open_shop_tab() -> void:
 	$CanvasLayer/UI/ShoppingTab.show()
 
 func _on_settlement_menu_close_settlement_tab() -> void:
-	$CanvasLayer/UI/MenuUI.hide()
+	$CanvasLayer/UI/MenuUI/VBoxContainer/SettlementMenu.hide()
 	current_state = Enums.PlayerState.RESTING
