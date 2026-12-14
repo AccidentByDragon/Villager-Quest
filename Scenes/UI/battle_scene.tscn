@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://d3mixdju50ow5"]
+
+[ext_resource type="Theme" uid="uid://b2wppyjy2oqwd" path="res://Assets/themes/new_theme.tres" id="1_x1u45"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cnbk2"]
+bg_color = Color(0.6901961, 0.07058824, 0.23137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rud8b"]
+bg_color = Color(0.4509804, 0.02745098, 0.14117648, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_77877"]
+bg_color = Color(0.9137255, 0.14901961, 0.32941177, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4iy4j"]
+bg_color = Color(0.9137255, 0.14901961, 0.32941177, 1)
+
+[node name="battle_scene" type="Control" unique_id=944251727]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="battle_menu" type="ColorRect" parent="." unique_id=1579792271]
+show_behind_parent = true
+custom_minimum_size = Vector2(120, 220)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -280.0
+offset_right = 60.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.79562986, 0.63686067, 0.18196395, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="battle_menu" unique_id=1760497052]
+custom_minimum_size = Vector2(100, 200)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -210.0
+offset_right = 50.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="attack_battle_scene" type="Button" parent="battle_menu/VBoxContainer" unique_id=1288707626]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_x1u45")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cnbk2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rud8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
+text = "Attack
+"
+
+[node name="defend_battle_scene" type="Button" parent="battle_menu/VBoxContainer" unique_id=831396538]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_x1u45")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cnbk2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rud8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
+text = "Defend"
+
+[node name="skill_battle_scene" type="Button" parent="battle_menu/VBoxContainer" unique_id=2044990943]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_x1u45")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cnbk2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rud8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
+text = "Use Skill"
+
+[node name="inventory_battle_scene" type="Button" parent="battle_menu/VBoxContainer" unique_id=1774548643]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_x1u45")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cnbk2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rud8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
+text = "Inventory
+"
+
+[node name="escape_battle_scene" type="Button" parent="battle_menu/VBoxContainer" unique_id=257559227]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_x1u45")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cnbk2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rud8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
+text = "Flee
+"
