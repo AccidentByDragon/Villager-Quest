@@ -57,3 +57,11 @@ however i am unsure how to link it to the player UI, could it be as simple as ha
 alternatively i could make a simultaneous system where the player and cpu pick their moves and the calculating phase then handles what happens, 
 this would make a for a more interesting system but would likely need more work, 
 perhaps best done as a seperate branch after making a simpler turnbased mode, that would give me a calculating system to work with,
+
+## 16/12
+Continued work on battlesystem, managed to set up a semi functional initiative tracker, 
+but after the hassle of setting it up I think I need to reconsider how I handle the data of units in the battle scene,
+ currently they are divided into two separate arrays which is fine for figuring out who win and loses, 
+but makes getting the data difficult, maybe I should replace them with dictionaries to better access stats, 
+however I would need to work out how to resolve duplicate entries;
+I have seen people mention giving nodes IDs could be worth investigating in case that offers a practical solution
