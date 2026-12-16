@@ -38,7 +38,6 @@ also perhaps replace the assets to look nicer, but for now its fine
 ### Adventurer Generation
 Inorder to start making the battle scene I want to first make an adventurer generation system,
 for the battle system i need to know what to represent and how.
-
 have set up a system that is fine for now, though i will likely return to it to fine tune it later
 ### Battle Scene
 Began creation of initial battle scene, represented as a UI element i may change my mind later on how to do the system
@@ -46,3 +45,15 @@ Began creation of initial battle scene, represented as a UI element i may change
 experimented a bit with placing the game inside a viewport in the main scene, while it is doable i want to look up more info
 on how viewports work before i commit to that, for now the main scene is a basic node thats the parent of the overworld
 later i can change this and expermiment more.
+
+## 15/12
+### Battle scene and system
+added some mockup data to serve as enemies and began scetching on an idea for the battlesystem,
+but i am hesitant to say its what i want, will think on it overnight; feeling a bit out of it today anyway.
+Beginning work on battle system, but struggling to focus right now.
+Mostly focused on the UI so far will attempt to do a theoretical version of the battle system
+have started a theoretical version of the battle system using a switch(match in gdscript) inside a while loop, 
+however i am unsure how to link it to the player UI, could it be as simple as having a bool that allows the players button presses to work?,
+alternatively i could make a simultaneous system where the player and cpu pick their moves and the calculating phase then handles what happens, 
+this would make a for a more interesting system but would likely need more work, 
+perhaps best done as a seperate branch after making a simpler turnbased mode, that would give me a calculating system to work with,

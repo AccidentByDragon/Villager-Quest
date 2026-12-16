@@ -49,7 +49,7 @@ custom_minimum_size = Vector2(120, 220)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-color = Color(0.79562986, 0.63686067, 0.18196395, 1)
+color = Color(0.79607844, 0.63529414, 0.18039216, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/battle_menu" unique_id=1760497052]
 custom_minimum_size = Vector2(100, 200)
@@ -76,6 +76,37 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
 theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
 text = "Attack
 "
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/battle_menu/VBoxContainer/attack_battle_scene" unique_id=2049363167]
+visible = false
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 0
+offset_left = 110.0
+offset_right = 180.0
+offset_bottom = 100.0
+offset_transform_enabled = true
+color = Color(0.79607844, 0.63529414, 0.18039216, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/battle_menu/VBoxContainer/attack_battle_scene/ColorRect" unique_id=1432264921]
+layout_mode = 0
+offset_top = 10.0
+offset_right = 66.0
+offset_bottom = 87.0
+
+[node name="Attack enemy 1" type="Button" parent="HBoxContainer/battle_menu/VBoxContainer/attack_battle_scene/ColorRect/VBoxContainer" unique_id=480522600]
+layout_mode = 2
+theme = ExtResource("1_x1u45")
+text = "Enemy 1"
+
+[node name="Attack enemy 2" type="Button" parent="HBoxContainer/battle_menu/VBoxContainer/attack_battle_scene/ColorRect/VBoxContainer" unique_id=267929555]
+layout_mode = 2
+theme = ExtResource("1_x1u45")
+text = "Enemy 2"
+
+[node name="Attack enemy 3" type="Button" parent="HBoxContainer/battle_menu/VBoxContainer/attack_battle_scene/ColorRect/VBoxContainer" unique_id=1527057269]
+layout_mode = 2
+theme = ExtResource("1_x1u45")
+text = "Enemy 3"
 
 [node name="defend_battle_scene" type="Button" parent="HBoxContainer/battle_menu/VBoxContainer" unique_id=831396538]
 layout_mode = 2

@@ -151,6 +151,27 @@ const STATS_DATA = {
 	Enums.Stats.MAGIC: 'Magic',
 	Enums.Stats.SPEED: 'Speed'
 }
+
+const ENEMY_TYPES = {
+	Enums.EnemyTypes.Test_enemys: [
+		'test_enemy'
+	]
+}
+
+const ENEMY_DATA = {
+	'test_enemy': {
+		'icon': preload("res://icon.svg"),
+		'stats': {
+			Enums.Stats.ATTACK: 5,
+			Enums.Stats.DEFENSE: 3,
+			Enums.Stats.HITPOINTS: 8,
+			Enums.Stats.MAGIC: 3,
+			Enums.Stats.SPEED: 5
+		},
+		'current hp': 8,
+		'max hp': 8
+	}
+}
 # Variables
 var available_adventurers = {
 }
