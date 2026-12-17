@@ -7,12 +7,18 @@ const TURN_STATE = {
 	Enums.BattleState.CALCULATING:'Resolving Actions',
 	Enums.BattleState.FINISHED: 'Combat Over'
 }
+enum Player_Choice {MAIN, ATTACK, DEFEND, SKILL, INVENTORY, ESCAPE}
+
+var round_number := 0
 var previous_state: Enums.BattleState
 var current_state = Enums.BattleState
+var current_menu = Player_Choice
 var player_units = []
 var enemy_units = []
-var data_units_in_battle = []
+var battle_units_data = {}
+var turn_order = {}
 var units_in_battle = []
+var has_acted: bool = false
 
 signal battle_over(player_victory: bool)
 
@@ -22,7 +28,9 @@ func setup_battle(enemy_type: Enums.EnemyTypes = Enums.EnemyTypes.Test_enemys):
 			var new_ui = ui_scene.instantiate()
 			new_ui.setup(hero, false)
 			player_units.append(hero)
-			data_units_in_battle.append(Data.current_party[hero])
+			var battle_pos = 'player_'+str(player_units.size())
+			var entry = {'name': hero, 'stats': Data.current_party[hero]['stats']}
+			battle_units_data.set(battle_pos, entry)
 			$HBoxContainer/player_unit_container.add_child(new_ui)
 			units_in_battle.append(str(hero))
 	while enemy_units.size() < 3:
@@ -30,10 +38,14 @@ func setup_battle(enemy_type: Enums.EnemyTypes = Enums.EnemyTypes.Test_enemys):
 		var new_enemy = ui_scene.instantiate()
 		new_enemy.setup(enemy,true)
 		enemy_units.append(enemy)
-		data_units_in_battle.append(Data.ENEMY_DATA[enemy])
+		var battle_pos = 'enemy_'+str(enemy_units.size())
+		var entry = {'name': enemy, 'stats': Data.ENEMY_DATA[enemy]['stats']}
+		battle_units_data.set(battle_pos, entry)
 		$HBoxContainer/enemy_unit_container.add_child(new_enemy)
 		units_in_battle.append(str(enemy))
 	current_state = Enums.BattleState.PLAYER_CHOICE
+	current_menu = Player_Choice.MAIN
+	reset_stats()
 	in_battle()
 
 func in_battle():
@@ -65,27 +77,70 @@ func in_battle():
 	# issue how do i connect it to UI?
 	# also as is does not account for speed etc
 	# could be a good basis for a simultaneous system
-	var initiative_count = [1,2,3,4,5,6,7,8,9,10]
-	var turn_order = []
-	print(units_in_battle)
-	for entry in initiative_count:
-		for unit in player_units:
-			if Data.current_party[unit]['stats'].get(Enums.Stats.SPEED) == entry:
-				turn_order.append(unit)
-		for unit in enemy_units:
-			if Data.ENEMY_DATA[unit]['stats'].get(Enums.Stats.SPEED)== entry:
-				turn_order.append(unit)
-	print(turn_order)
+	
+	# attempt 2
+	while current_state != Enums.BattleState.FINISHED:
+		match current_state:
+			Enums.BattleState.PLAYER_CHOICE:
+				# what to do here
+				# we want to go through each player unit and pick and action
+				# connect the buttons to enums that show the right menus and options
+				# where to store the enums?, all the battle system is in this scene so it could be kept locally
+				# a for loop going through each unit with a while loop inside awaiting a choice?
+				for hero in player_units:
+					has_acted = true # set this to false when testing!
+					while has_acted == false:
+						match current_menu:
+							Player_Choice.MAIN:
+								$HBoxContainer/battle_menu.grab_focus()
+							Player_Choice.ATTACK:
+								pass
+							Player_Choice.DEFEND:
+								pass
+							Player_Choice.SKILL:
+								pass
+							Player_Choice.INVENTORY:
+								pass
+							Player_Choice.ESCAPE:
+								pass
+				current_state = Enums.BattleState.CPU_CHOICE
+			Enums.BattleState.CPU_CHOICE:
+				current_state = Enums.BattleState.CALCULATING
+			Enums.BattleState.CALCULATING:
+				var initiative_count = turn_order.values()
+				initiative_count.sort_custom(func(a,b): return a > b)
+				for i in initiative_count:
+						var active_unit = turn_order.find_key(i)
+						turn_order.erase(active_unit)
+						activate_unit(active_unit)
+				reset_stats()
+				print(turn_order)
+				current_state = Enums.BattleState.FINISHED
+				#alt variation using array and old version stored in devlog
+
+func reset_stats():
+	# we need an int for the round which we can use to track whether to reset a stat or not
+	for pos in battle_units_data:
+		turn_order.set(pos, battle_units_data[pos]['stats'].get(Enums.Stats.SPEED))
+	round_number += 1
+
+func activate_unit(active_unit):
+	print(active_unit+ ' is active')
 
 
 
-	#for unit in enemy_units:
-		#var unit_data =Data.ENEMY_DATA.get(unit)
-		#units_in_battle.append(unit_data)
-	#for unit in player_units:
-		#var unit_data =Data.current_party.get(unit)
-		#units_in_battle.append(unit_data)
-	#var turn_order = {}
-	#for entry in initiative_count:
-		#turn_order.set(entry, units_in_battle.filter(func(unit): return unit['stats'].get(Enums.Stats.SPEED)== entry))
-	#print(turn_order)
+
+func _on_attack_battle_scene_pressed() -> void:
+	current_menu = Player_Choice.ATTACK
+
+func _on_defend_battle_scene_pressed() -> void:
+	current_menu = Player_Choice.DEFEND
+
+func _on_skill_battle_scene_pressed() -> void:
+	current_menu = Player_Choice.SKILL
+
+func _on_inventory_battle_scene_pressed() -> void:
+	current_menu = Player_Choice.INVENTORY
+
+func _on_escape_battle_scene_pressed() -> void:
+	current_menu = Player_Choice.ESCAPE

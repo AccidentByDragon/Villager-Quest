@@ -153,3 +153,9 @@ text = "Flee
 [node name="enemy_unit_container" type="VBoxContainer" parent="HBoxContainer" unique_id=2072247106]
 layout_mode = 2
 theme_override_constants/separation = 40
+
+[connection signal="pressed" from="HBoxContainer/battle_menu/VBoxContainer/attack_battle_scene" to="." method="_on_attack_battle_scene_pressed"]
+[connection signal="pressed" from="HBoxContainer/battle_menu/VBoxContainer/defend_battle_scene" to="." method="_on_defend_battle_scene_pressed"]
+[connection signal="pressed" from="HBoxContainer/battle_menu/VBoxContainer/skill_battle_scene" to="." method="_on_skill_battle_scene_pressed"]
+[connection signal="pressed" from="HBoxContainer/battle_menu/VBoxContainer/inventory_battle_scene" to="." method="_on_inventory_battle_scene_pressed"]
+[connection signal="pressed" from="HBoxContainer/battle_menu/VBoxContainer/escape_battle_scene" to="." method="_on_escape_battle_scene_pressed"]

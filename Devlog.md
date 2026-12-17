@@ -65,3 +65,33 @@ but after the hassle of setting it up I think I need to reconsider how I handle 
 but makes getting the data difficult, maybe I should replace them with dictionaries to better access stats, 
 however I would need to work out how to resolve duplicate entries;
 I have seen people mention giving nodes IDs could be worth investigating in case that offers a practical solution
+
+## 17/12
+### Battle Scene
+I have been experimenting with two approaches to the battle initiative system based on a eureka moment i had during the evening, in both cases i create a local storage of the stats for the units in battle as that is all the battlescene actually needs to know about, these two approaches both interact with this data to organise the initiative the first is the following:
+V1:
+	`var initiative_count = [1,2,3,4,5,6,7,8,9,10]`
+	`var turn_order = []`
+	`print(units_in_battle)`
+	`for entry in initiative_count:`
+		`for unit in battle_units_data.keys():`
+			`if battle_units_data[unit]['stats'].get(Enums.Stats.SPEED) == entry:`
+				`turn_order.append(unit)`
+	`print(turn_order)`
+	`print(battle_units_data)`
+this is shorter than the other but involves hard programming the initiative count which i feel may present issues later on aswell as need me to iterate through every value in the initiative, the other:
+V2:
+	`var turn_order = {}`
+	`for entry in battle_units_data.keys():`
+		`turn_order.set(entry, battle_units_data[entry]['stats'].get(Enums.Stats.SPEED))`
+	`var initiative_count = turn_order.values()`
+	`initiative_count.sort_custom(func(a,b): return a > b)`
+	`print(turn_order)`
+	`for i in initiative_count:`
+		`var active_unit = turn_order.find_key(i)`
+		`turn_order.erase(active_unit)`
+		`print(active_unit+ ' is active')`
+		`#func activate(active_unit)`
+	`print(initiative_count)`
+involves using the turn order as a dictionary containing only the active units keys and their speed stats and then creates and array of these values before sorting the array and using it to tell the battle scene what unit is active at what time, i could further refine this by making it a dictionary where the keys are the corresponding speed values which would allow me to activate multiple units per step.
+Have added a round counter for handling buffs and debuffs.
