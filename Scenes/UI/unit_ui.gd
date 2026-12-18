@@ -23,7 +23,7 @@ func update_values():
 	$VBoxContainer/Healthbar.max_value = units_resource.max_hitpoints
 	$VBoxContainer/Healthbar.value = units_resource.hitpoints
 	if enemy_unit == false:
-		$VBoxContainer/ExpBar.value = units_resource.exp
+		$VBoxContainer/ExpBar.value = units_resource.exp_points
 	else:
 		$VBoxContainer/ExpBar.hide()
 
