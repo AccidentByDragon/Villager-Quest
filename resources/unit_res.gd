@@ -1,6 +1,48 @@
 class_name UnitResource extends Resource
 
 @export var movement_range: int
+var is_hero: bool
+var stats : Dictionary
+var max_hitpoints: int
+var hitpoints: int
+var attack: int
+var defense: int
+var magic: int
+var speed: int
+var level: int
+var exp_points: int
+var name: String
+var current_skills: Dictionary
+var defeated: bool
+
+func setup(is_enemy: bool, new_name: String):
+	var internal_data
+	if is_enemy == true:
+		internal_data = Data.ENEMY_DATA[new_name]
+	else:
+		internal_data = Data.current_party[new_name]
+		exp_points = internal_data['exp']
+	stats = internal_data['stats']
+	max_hitpoints = internal_data['stats'][Enums.Stats.HITPOINTS]
+	hitpoints = internal_data['current hp']
+	attack = internal_data['stats'][Enums.Stats.ATTACK]
+	defense = internal_data['stats'][Enums.Stats.DEFENSE]
+	magic = internal_data['stats'][Enums.Stats.MAGIC]
+	speed = internal_data['stats'][Enums.Stats.SPEED]
+	# set level too
+	defeated = false
+	name = new_name
+
+func calulate_damage(incoming_attack: int):
+	var damage = incoming_attack - defense
+	hitpoints -= damage
+
+func update_stats():
+	pass
+
+func update_overworld():
+	stats.set(Enums.Stats.HITPOINTS, hitpoints)
+	Data.current_party[name]['stats'] = stats
 
 func give_position():
 	pass

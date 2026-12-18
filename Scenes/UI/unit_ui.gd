@@ -1,34 +1,40 @@
-extends TextureRect
+extends Button
 
-var represents={}
-var is_player: bool
+@export var units_resource: UnitResource
+var unit_position
+var enemy_unit: bool
 var current_hp: int
 var max_hp: int
 var current_exp: int
 var exp_to_level: int
 
+signal selected(target)
 
 
-
-func setup(character: String, is_enemy: bool):
-	if is_enemy == false:
-		is_player = true
-		represents = Data.current_party.get(character)
-		max_hp = represents['stats'].get(Enums.Stats.HITPOINTS)
-		current_hp = represents.get('current hp')
-		current_exp = represents.get('exp')
-		#exp_to_level = Data.EXP_TO_LEVEL[character[current_level]]
-		update_values()
-	else:
-		represents = Data.ENEMY_DATA.get(character)
-		max_hp = represents['stats'].get(Enums.Stats.HITPOINTS)
-		current_hp = represents.get('current hp')
-		update_values()
+func setup(character: String, battle_position: String, is_enemy: bool, parent: Control, resource: UnitResource):
+	units_resource = resource
+	units_resource.setup(is_enemy, character)
+	unit_position = battle_position
+	enemy_unit = is_enemy
+	update_values()
+	connect('selected', parent.unit_targeted)
 
 func update_values():
-	$VBoxContainer/Healthbar.max_value = max_hp
-	$VBoxContainer/Healthbar.value = current_hp
-	if is_player == true:
-		$VBoxContainer/ExpBar.value = current_exp
+	$VBoxContainer/Healthbar.max_value = units_resource.max_hitpoints
+	$VBoxContainer/Healthbar.value = units_resource.hitpoints
+	if enemy_unit == false:
+		$VBoxContainer/ExpBar.value = units_resource.exp
 	else:
 		$VBoxContainer/ExpBar.hide()
+
+func check_hp():
+	if units_resource.hitpoints <= 0:
+		units_resource.defeated = true
+		return false
+	else: return true
+
+func attacked(attack_power:int):
+	units_resource.calulate_damage(attack_power)
+
+func _on_pressed() -> void:
+	selected.emit(self, unit_position)

@@ -95,3 +95,16 @@ V2:
 	`print(initiative_count)`
 involves using the turn order as a dictionary containing only the active units keys and their speed stats and then creates and array of these values before sorting the array and using it to tell the battle scene what unit is active at what time, i could further refine this by making it a dictionary where the keys are the corresponding speed values which would allow me to activate multiple units per step.
 Have added a round counter for handling buffs and debuffs.
+
+## 18/12
+### Battle Scene
+Began working on a targeting system for the battlescene,
+in the process of which a thought occured to me,
+would making resources to represent the units in battle be worth doing?, 
+it could offer a practical way of storing the relevant data for the battlescene
+and potentially make it easier to interact with.
+
+I have now created resources to handle the data for the stats,
+its already made things easier to work with; 
+however i am now struck by a odd bug the Battlescene refuses to be hidden when told to;
+consulting with others via the Godot Forums and discord to find a solution.

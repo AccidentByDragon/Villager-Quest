@@ -25,3 +25,4 @@ func _on_pressed() -> void:
 	Data.available_adventurers.erase(added_adventurer_name)
 	Data.change_party(Data.current_party, added_adventurer_name, added_adventurer, hire_price)
 	adventurer_hired.emit()
+	#now that we are using resources the player heros should be made here

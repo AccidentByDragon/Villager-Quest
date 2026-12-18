@@ -12,6 +12,7 @@ const SETTLEMENT_TYPES={
 var astar_grid: AStarGrid2D
 @onready var tile_map: TileMapLayer = $TileLayers/GroundLayer
 @onready var camera : Camera2D = $Camera2D
+@onready var battle_scene: Control = $CanvasLayer/UI/battle_scene
 var unit_selected: bool = false
 var current_id_path: Array[Vector2i]
 var currenty_selected_unit: Node2D
@@ -92,8 +93,18 @@ func open_shop(shop_type: Enums.SettlementType, settlment: Node2D, new_res: Sett
 	$CanvasLayer/UI/MenuUI/VBoxContainer/SettlementMenu.setup(name_to_display, new_res)
 
 func start_battle():
-	$CanvasLayer/UI/battle_scene.setup_battle()
-	$CanvasLayer/UI/battle_scene.show()
+	current_state = Enums.PlayerState.FIGHTING
+	battle_scene.setup_battle(self)
+	battle_scene.show()
+	for child in battle_scene.get_children():
+		child.show()
+
+func end_battle(_victory: bool):
+	current_state = Enums.PlayerState.RESTING
+	for child in battle_scene.get_children():
+		child.hide()
+	battle_scene.hide()
+	print(battle_scene.visible)
 
 func _on_settlement_menu_open_recruit_tab() -> void:
 	$CanvasLayer/UI/RecruitmentTab.setup()

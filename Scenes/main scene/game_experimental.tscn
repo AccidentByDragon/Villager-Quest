@@ -4,6 +4,4 @@
 
 [node name="Game" type="Node" unique_id=579545079]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1702561520]
-
 [node name="Overworld" parent="." unique_id=2063484642 instance=ExtResource("1_tf4cl")]
