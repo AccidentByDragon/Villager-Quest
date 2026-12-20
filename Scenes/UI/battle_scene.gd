@@ -24,7 +24,7 @@ var has_acted: bool = false
 
 signal battle_over(player_victory: bool)
 
-func setup_battle(parent: Node2D, enemy_type: Enums.EnemyTypes = Enums.EnemyTypes.Test_enemys):
+func setup_battle(level: Node2D, enemy_type: Enums.EnemyTypes = Enums.EnemyTypes.Test_enemys):
 	while player_units.size() < Data.current_party.size():
 		for hero in Data.current_party:
 			var res = UnitResource.new() #later we should make them elsewhere for player units
@@ -49,7 +49,8 @@ func setup_battle(parent: Node2D, enemy_type: Enums.EnemyTypes = Enums.EnemyType
 		units_in_battle.append(str(enemy))
 	current_state = Enums.BattleState.PLAYER_CHOICE
 	current_menu = Player_Choice.MAIN
-	connect("battle_over", parent.end_battle)
+	#if battle_over.is_connected(level.end_battle) == false:
+		#connect("battle_over", level.end_battle)
 	reset_stats()
 	in_battle()
 
@@ -139,13 +140,7 @@ func resolve_actions():
 func end_battle():
 	for hero in player_units:
 		hero.units_resource.update_overworld()
-	#for child in $HBoxContainer/player_unit_container.get_children():
-		#child.queue_free()
-	#for child in $HBoxContainer/enemy_unit_container.get_children():
-		#child.queue_free()
-	battle_over.emit(true)
-	# for some reason the battlescene remains visible despite being told to hide
-
+	$End_timer.start()
 
 func _on_attack_battle_scene_pressed() -> void:
 	current_menu = Player_Choice.ATTACK
@@ -161,3 +156,11 @@ func _on_inventory_battle_scene_pressed() -> void:
 
 func _on_escape_battle_scene_pressed() -> void:
 	current_menu = Player_Choice.ESCAPE
+
+func _on_end_timer_timeout() -> void:
+	$End_timer.stop()
+	for child in $HBoxContainer/player_unit_container.get_children():
+		child.queue_free()
+	for child in $HBoxContainer/enemy_unit_container.get_children():
+		child.queue_free()
+	battle_over.emit(true)

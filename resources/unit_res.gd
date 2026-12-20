@@ -3,6 +3,7 @@ class_name UnitResource extends Resource
 @export var movement_range: int
 var is_hero: bool
 var stats : Dictionary
+var stat_changes: Dictionary
 var max_hitpoints: int
 var hitpoints: int
 var attack: int
@@ -37,8 +38,18 @@ func calulate_damage(incoming_attack: int):
 	var damage = incoming_attack - defense
 	hitpoints -= damage
 
-func update_stats():
-	pass
+func update_stats(changed_stat: String, modifier: int, duration: int):
+	stat_changes.set(changed_stat, {'modifier': modifier, 'duration': duration})
+	match changed_stat:
+		'attack':
+			attack += modifier
+		'defense':
+			defense += modifier
+		'magic':
+			magic += modifier
+		'speed':
+			speed += modifier
+
 
 func update_overworld():
 	stats.set(Enums.Stats.HITPOINTS, hitpoints)

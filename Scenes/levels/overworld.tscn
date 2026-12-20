@@ -408,7 +408,6 @@ visible = false
 layout_mode = 1
 
 [node name="battle_scene" parent="CanvasLayer/UI" unique_id=944251727 instance=ExtResource("8_jkoln")]
-visible = false
 layout_mode = 1
 
 [node name="MapObjects" type="Node2D" parent="." unique_id=1677064479]
@@ -426,4 +425,5 @@ collision_mask = 2
 [connection signal="close_settlement_tab" from="CanvasLayer/UI/MenuUI/VBoxContainer/SettlementMenu" to="." method="_on_settlement_menu_close_settlement_tab"]
 [connection signal="open_recruit_tab" from="CanvasLayer/UI/MenuUI/VBoxContainer/SettlementMenu" to="." method="_on_settlement_menu_open_recruit_tab"]
 [connection signal="open_shop_tab" from="CanvasLayer/UI/MenuUI/VBoxContainer/SettlementMenu" to="." method="_on_settlement_menu_open_shop_tab"]
-[connection signal="pressed" from="CanvasLayer/UI/MenuUI/VBoxContainer/Button" to="." method="start_battle"]
+[connection signal="button_down" from="CanvasLayer/UI/MenuUI/VBoxContainer/Button" to="." method="_on_button_button_down"]
+[connection signal="battle_over" from="CanvasLayer/UI/battle_scene" to="." method="end_battle"]

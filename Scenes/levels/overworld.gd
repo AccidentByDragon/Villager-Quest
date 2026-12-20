@@ -96,13 +96,13 @@ func start_battle():
 	current_state = Enums.PlayerState.FIGHTING
 	battle_scene.setup_battle(self)
 	battle_scene.show()
-	for child in battle_scene.get_children():
-		child.show()
+	#for child in battle_scene.get_children():
+		##child.show()
 
 func end_battle(_victory: bool):
 	current_state = Enums.PlayerState.RESTING
-	for child in battle_scene.get_children():
-		child.hide()
+	#for child in battle_scene.get_children():
+		#child.hide()
 	battle_scene.hide()
 	print(battle_scene.visible)
 
@@ -117,3 +117,7 @@ func _on_settlement_menu_open_shop_tab() -> void:
 func _on_settlement_menu_close_settlement_tab() -> void:
 	$CanvasLayer/UI/MenuUI/VBoxContainer/SettlementMenu.hide()
 	current_state = Enums.PlayerState.RESTING
+
+func _on_button_button_down() -> void:
+		start_battle()
+		print('start battle pressed')
