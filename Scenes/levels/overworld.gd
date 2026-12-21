@@ -96,13 +96,10 @@ func start_battle():
 	current_state = Enums.PlayerState.FIGHTING
 	battle_scene.setup_battle(self)
 	battle_scene.show()
-	#for child in battle_scene.get_children():
-		##child.show()
+
 
 func end_battle(_victory: bool):
 	current_state = Enums.PlayerState.RESTING
-	#for child in battle_scene.get_children():
-		#child.hide()
 	battle_scene.hide()
 	print(battle_scene.visible)
 

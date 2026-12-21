@@ -15,13 +15,17 @@ var exp_points: int
 var name: String
 var current_skills: Dictionary
 var defeated: bool
+var action_set: bool
 
-func setup(is_enemy: bool, new_name: String):
+func setup(is_enemy: bool, new_name: String, unit_stats: Dictionary = {}):
 	var internal_data
 	if is_enemy == true:
 		internal_data = Data.ENEMY_DATA[new_name]
 	else:
-		internal_data = Data.current_party[new_name]
+		if unit_stats.size() != 0:
+			internal_data = unit_stats
+		else:
+			internal_data = Data.current_party[new_name]
 		exp_points = internal_data['exp']
 	stats = internal_data['stats']
 	max_hitpoints = internal_data['stats'][Enums.Stats.HITPOINTS]
@@ -50,6 +54,8 @@ func update_stats(changed_stat: String, modifier: int, duration: int):
 		'speed':
 			speed += modifier
 
+func set_action():
+	action_set = true
 
 func update_overworld():
 	stats.set(Enums.Stats.HITPOINTS, hitpoints)

@@ -108,6 +108,17 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
 text = "Inventory
 "
 
+[node name="end_turn_button" type="Button" parent="HBoxContainer/battle_menu/VBoxContainer" unique_id=1337744776]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_x1u45")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cnbk2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rud8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
+text = "End Turn
+"
+
 [node name="escape_battle_scene" type="Button" parent="HBoxContainer/battle_menu/VBoxContainer" unique_id=257559227]
 layout_mode = 2
 size_flags_vertical = 3
@@ -130,4 +141,4 @@ theme_override_constants/separation = 40
 [connection signal="pressed" from="HBoxContainer/battle_menu/VBoxContainer/skill_battle_scene" to="." method="_on_skill_battle_scene_pressed"]
 [connection signal="pressed" from="HBoxContainer/battle_menu/VBoxContainer/inventory_battle_scene" to="." method="_on_inventory_battle_scene_pressed"]
 [connection signal="pressed" from="HBoxContainer/battle_menu/VBoxContainer/escape_battle_scene" to="." method="_on_escape_battle_scene_pressed"]
-[connection signal="timeout" from="End_timer" to="." method="_on_end_timer_timeout"]
+[connection signal="timeout" from="End_timer" to="." method="end_battle"]

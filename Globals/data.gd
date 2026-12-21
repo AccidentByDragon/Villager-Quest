@@ -193,14 +193,14 @@ func change_inventory(items: Enums.Resources, cost: int, amount: int):
 
 func change_party(party: Dictionary, added_adventurer_name, added_adventurer, cost:int):
 	party.get_or_add(added_adventurer_name, added_adventurer)
+	var adventurer_res = UnitResource.new()
+	adventurer_res.setup(false, added_adventurer_name, added_adventurer)
 	party[added_adventurer_name]['current hp'] = party[added_adventurer_name]['stats'][Enums.Stats.HITPOINTS]
 	party[added_adventurer_name]['max hp'] = party[added_adventurer_name]['stats'][Enums.Stats.HITPOINTS]
 	inventory['Gold'] -= cost
+	party[added_adventurer_name].set('adventurer_resource', adventurer_res)
 
 func generate_adventurer():
-	# Needs to generate and keep track of stats
-	# Track appearance
-	# Set a recruit cost and wage
 	var new_wage = randi_range(3, 6)
 	var new_cost = new_wage * 10
 	var stats_total = 30

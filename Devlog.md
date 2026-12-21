@@ -108,3 +108,13 @@ I have now created resources to handle the data for the stats,
 its already made things easier to work with; 
 however i am now struck by a odd bug the Battlescene refuses to be hidden when told to;
 consulting with others via the Godot Forums and discord to find a solution.
+
+## 21/12
+### Battle Scene
+Battle scene as is with multiple while loops is a bit faulty and crashes on testing, so i need to go back to the drawing board and work out a solution to that.
+With the created resources i can track if a unit has made a move and have an end turn button for the player which proceeds to the next phase.
+struggling to focus on programming today, will try and brainstorm the battlesystem this evening
+### Party
+changed the data for party slightly to hold a resource which gives me an easier way to access these things;
+will likely connect this to the player in the overworld to make for clearer handling of resources. 
+may extend this to cover enemies aswell, will also make it easier to make mobile AI parties on the map and allow the player to weaken them on the overworld.

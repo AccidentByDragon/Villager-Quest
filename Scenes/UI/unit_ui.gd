@@ -13,7 +13,9 @@ signal selected(target)
 
 func setup(character: String, battle_position: String, is_enemy: bool, parent: Control, resource: UnitResource):
 	units_resource = resource
-	units_resource.setup(is_enemy, character)
+	if units_resource == null:
+		units_resource = UnitResource.new()
+		units_resource.setup(is_enemy, character)
 	unit_position = battle_position
 	enemy_unit = is_enemy
 	update_values()

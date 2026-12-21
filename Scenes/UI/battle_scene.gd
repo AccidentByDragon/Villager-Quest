@@ -9,7 +9,7 @@ const TURN_STATE = {
 }
 enum Player_Choice {MAIN, ATTACK, DEFEND, SKILL, INVENTORY, ESCAPE}
 
-var current_active_unit: String
+var current_active_unit : Object
 var round_number := 0
 var previous_state: Enums.BattleState
 var current_state = Enums.BattleState
@@ -24,10 +24,10 @@ var has_acted: bool = false
 
 signal battle_over(player_victory: bool)
 
-func setup_battle(level: Node2D, enemy_type: Enums.EnemyTypes = Enums.EnemyTypes.Test_enemys):
+func setup_battle(_level: Node2D, enemy_type: Enums.EnemyTypes = Enums.EnemyTypes.Test_enemys, resource: UnitResource = null):
 	while player_units.size() < Data.current_party.size():
 		for hero in Data.current_party:
-			var res = UnitResource.new() #later we should make them elsewhere for player units
+			var res = Data.current_party[hero].get('adventurer_resource') # later on we can have other ways to access this
 			var new_ui = ui_scene.instantiate()
 			player_units.append(new_ui)
 			var battle_pos = 'player_'+str(player_units.size())
@@ -38,11 +38,10 @@ func setup_battle(level: Node2D, enemy_type: Enums.EnemyTypes = Enums.EnemyTypes
 			units_in_battle.append(str(hero))
 	while enemy_units.size() < 1:
 		var enemy =Data.ENEMY_TYPES[enemy_type].pick_random()
-		var res = UnitResource.new()
 		var new_enemy = ui_scene.instantiate()
 		enemy_units.append(new_enemy)
 		var battle_pos = 'enemy_'+str(enemy_units.size())
-		new_enemy.setup(enemy, battle_pos,true, self, res)
+		new_enemy.setup(enemy, battle_pos,true, self, resource)
 		var entry = {'name': enemy, 'ui': new_enemy}
 		battle_units_data.set(battle_pos, entry)
 		$HBoxContainer/enemy_unit_container.add_child(new_enemy)
@@ -55,10 +54,6 @@ func setup_battle(level: Node2D, enemy_type: Enums.EnemyTypes = Enums.EnemyTypes
 	in_battle()
 
 func in_battle():
-	# issue how do i connect it to UI?
-	# also as is does not account for speed etc
-	# could be a good basis for a simultaneous system
-	# attempt 2
 	while current_state != Enums.BattleState.FINISHED:
 		match current_state:
 			Enums.BattleState.PLAYER_CHOICE:
@@ -69,8 +64,8 @@ func in_battle():
 				# a for loop going through each unit with a while loop inside awaiting a choice?
 				for hero in player_units:
 					has_acted = true # set this to false when testing!
-					while has_acted == false:
-						current_active_unit = hero
+					current_active_unit = hero
+					if hero.units_resource.action_set == false:
 						match current_menu:
 							Player_Choice.MAIN:
 								pass
@@ -83,6 +78,7 @@ func in_battle():
 							Player_Choice.INVENTORY:
 								pass
 							Player_Choice.ESCAPE:
+								has_acted = true
 								battle_over.emit()
 				current_state = Enums.BattleState.CPU_CHOICE
 			Enums.BattleState.CPU_CHOICE:
@@ -99,7 +95,7 @@ func in_battle():
 				print(turn_order)
 				current_state = Enums.BattleState.FINISHED
 				#alt variation using array and old version stored in devlog
-	end_battle()
+	$End_timer.start()
 
 func reset_stats():
 	# we need an int for the round which we can use to track whether to reset a stat or not
@@ -107,6 +103,18 @@ func reset_stats():
 		var called_unit = battle_units_data[pos]['ui']
 		turn_order.set(pos, called_unit.units_resource.speed)
 	round_number += 1
+
+func end_battle():
+	$End_timer.stop()
+	for hero in Data.current_party:
+		Data.current_party[hero]['adventurer_resource'].update_overworld()
+	battle_over.emit(true)
+	for child in $HBoxContainer/player_unit_container.get_children():
+		child.queue_free()
+	for child in $HBoxContainer/enemy_unit_container.get_children():
+		child.queue_free()
+	reset_scene()
+	print('finished post battle')
 
 func activate_unit(active_unit):
 	var acting_unit = battle_units_data[active_unit]['ui']
@@ -120,7 +128,7 @@ func unit_targeted(targeted_element, targeted_unit: String):
 	if current_state == Enums.BattleState.PLAYER_CHOICE and current_menu != Player_Choice.MAIN and current_menu != Player_Choice.ESCAPE:
 		var action_data = {'target position': targeted_unit, 'target': targeted_element, 'action': current_menu}
 		intended_targets.set(current_active_unit, action_data)
-		has_acted = true
+		current_active_unit.units_resource.set_action()
 
 func resolve_actions():
 	for unit in turn_order:
@@ -137,10 +145,19 @@ func resolve_actions():
 			Player_Choice.INVENTORY:
 				pass
 
-func end_battle():
-	for hero in player_units:
-		hero.units_resource.update_overworld()
-	$End_timer.start()
+func reset_scene():
+	current_active_unit= null
+	round_number = 0
+	previous_state = Enums.BattleState.FINISHED
+	current_state = Enums.BattleState.PLAYER_CHOICE
+	current_menu = Player_Choice.MAIN
+	player_units = []
+	enemy_units = []
+	units_in_battle = []
+	battle_units_data = {}
+	turn_order = {}
+	intended_targets= {}
+	has_acted = false
 
 func _on_attack_battle_scene_pressed() -> void:
 	current_menu = Player_Choice.ATTACK
@@ -156,11 +173,3 @@ func _on_inventory_battle_scene_pressed() -> void:
 
 func _on_escape_battle_scene_pressed() -> void:
 	current_menu = Player_Choice.ESCAPE
-
-func _on_end_timer_timeout() -> void:
-	$End_timer.stop()
-	for child in $HBoxContainer/player_unit_container.get_children():
-		child.queue_free()
-	for child in $HBoxContainer/enemy_unit_container.get_children():
-		child.queue_free()
-	battle_over.emit(true)
