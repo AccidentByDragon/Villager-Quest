@@ -21,6 +21,7 @@ offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_cwukn")
+toggle_mode = true
 script = ExtResource("2_vmt8i")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=506232046]
@@ -69,4 +70,4 @@ nine_patch_stretch = true
 texture_under = ExtResource("4_5sddo")
 texture_progress = ExtResource("2_3gbum")
 
-[connection signal="pressed" from="." to="." method="_on_pressed"]
+[connection signal="toggled" from="." to="." method="_on_toggled"]

@@ -36,7 +36,8 @@ func check_hp():
 	else: return true
 
 func attacked(attack_power:int):
-	units_resource.calulate_damage(attack_power)
+	units_resource.calculate_damage(attack_power)
+	update_values()
 
-func _on_pressed() -> void:
-	selected.emit(self, unit_position)
+func _on_toggled(toggled_on: bool) -> void:
+	selected.emit(self, unit_position, toggled_on)

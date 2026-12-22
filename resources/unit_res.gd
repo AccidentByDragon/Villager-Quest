@@ -29,7 +29,7 @@ func setup(is_enemy: bool, new_name: String, unit_stats: Dictionary = {}):
 		exp_points = internal_data['exp']
 	stats = internal_data['stats']
 	max_hitpoints = internal_data['stats'][Enums.Stats.HITPOINTS]
-	hitpoints = internal_data['current hp']
+	hitpoints = internal_data['stats'][Enums.Stats.HITPOINTS]
 	attack = internal_data['stats'][Enums.Stats.ATTACK]
 	defense = internal_data['stats'][Enums.Stats.DEFENSE]
 	magic = internal_data['stats'][Enums.Stats.MAGIC]
@@ -38,9 +38,10 @@ func setup(is_enemy: bool, new_name: String, unit_stats: Dictionary = {}):
 	defeated = false
 	name = new_name
 
-func calulate_damage(incoming_attack: int):
+func calculate_damage(incoming_attack: int):
 	var damage = incoming_attack - defense
 	hitpoints -= damage
+	print(name + ' is being attacked and took ' + str(damage) +' damage')
 
 func update_stats(changed_stat: String, modifier: int, duration: int):
 	stat_changes.set(changed_stat, {'modifier': modifier, 'duration': duration})

@@ -45,6 +45,7 @@ layout_mode = 2
 theme_override_constants/separation = 40
 
 [node name="battle_menu" type="ColorRect" parent="HBoxContainer" unique_id=1579792271]
+z_index = 1
 custom_minimum_size = Vector2(120, 220)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -140,5 +141,6 @@ theme_override_constants/separation = 40
 [connection signal="pressed" from="HBoxContainer/battle_menu/VBoxContainer/defend_battle_scene" to="." method="_on_defend_battle_scene_pressed"]
 [connection signal="pressed" from="HBoxContainer/battle_menu/VBoxContainer/skill_battle_scene" to="." method="_on_skill_battle_scene_pressed"]
 [connection signal="pressed" from="HBoxContainer/battle_menu/VBoxContainer/inventory_battle_scene" to="." method="_on_inventory_battle_scene_pressed"]
+[connection signal="pressed" from="HBoxContainer/battle_menu/VBoxContainer/end_turn_button" to="." method="_on_end_turn_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/battle_menu/VBoxContainer/escape_battle_scene" to="." method="_on_escape_battle_scene_pressed"]
 [connection signal="timeout" from="End_timer" to="." method="end_battle"]
