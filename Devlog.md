@@ -195,3 +195,22 @@ ofc right now the system is very simplistic and I will likely find some bugs to 
 in the process of creating the new iteration of the battle system I used Godots Line node 
 to create a simple targeting indicator for the battle UI, 
 while there is room for improvement it is currently functional.
+
+## 23/12
+### Battle UI
+Made all the action buttons, other than "Escape" or "End turn" toggle aswell, 
+as I felt that would make the UI clearer to users. 
+I excluded "Escape" and "End turn" as they are both one and done currently.
+### Battle Enemy Behaiviour
+Made a placeholder 'AI' for the enemy that randomly targets player units and attacks them, 
+though the enemies are too weak to damage the player units,
+but for now that is fine and allows me to test things.
+## Game Design: Skill and Defend
+while I could begin working on a  proper AI for the battle system, 
+I feel that it would be better suited waiting for completing the 'Defend' and 'Skill' actions 
+so I don't need to rewrite it later.
+which means I now need to decide what the buttons do, 
+for 'Skill' I have a fairly clear idea of what I want it to do: 
+i.e when the player presses skill with a Unit selected or their unit with skill selected 
+they should be presented with the skills their character can activate. 
+but I am less sure what I want Defend to do.

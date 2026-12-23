@@ -10,6 +10,10 @@ const TURN_STATE = {
 }
 enum Player_Choice {MAIN, ATTACK, DEFEND, SKILL, INVENTORY, ESCAPE}
 
+@onready var attack_button = $HBoxContainer/battle_menu/VBoxContainer/attack_battle_scene
+@onready var defend_button = $HBoxContainer/battle_menu/VBoxContainer/defend_battle_scene
+@onready var skill_button = $HBoxContainer/battle_menu/VBoxContainer/skill_battle_scene
+@onready var inventory_button = $HBoxContainer/battle_menu/VBoxContainer/inventory_battle_scene
 var current_active_unit : Object
 var round_number := 0
 var previous_state: Enums.BattleState
@@ -53,7 +57,7 @@ func setup_battle(level: Node2D, enemy_type: Enums.EnemyTypes = Enums.EnemyTypes
 		$HBoxContainer/enemy_unit_container.add_child(new_enemy)
 		units_in_battle.append(str(enemy))
 	current_state = Enums.BattleState.PLAYER_CHOICE
-	current_menu = Player_Choice.ATTACK
+	current_menu = Player_Choice.MAIN
 	if battle_over.is_connected(level.end_battle) == false:
 		connect("battle_over", level.end_battle)
 	reset_stats()
@@ -73,6 +77,13 @@ func battle_state():
 		Enums.BattleState.CPU_CHOICE:
 			print('enemy turn')
 			disable_player_choice()
+			#Placeholder AI
+			for enemy in enemy_units:
+				var target = player_units.pick_random()
+				var target_position = target.unit_position
+				var action_data = {'target position': target_position, 'target': target, 'action': Player_Choice.ATTACK}
+				intended_targets.set(enemy, action_data)
+			
 			current_state = Enums.BattleState.CALCULATING
 		Enums.BattleState.CALCULATING:
 			print('calculating actions')
@@ -152,6 +163,10 @@ func unit_targeted(targeted_element, targeted_unit: String, selected: bool):
 			if intended_targets.has(current_active_unit):
 				intended_targets.erase(current_active_unit)
 				target_lines.erase(current_active_unit)
+			if defend_button.button_pressed == true:
+				defend_button.button_pressed = false
+			if inventory_button.button_pressed == true:
+				inventory_button.button_pressed = false
 		if battle_units_data[targeted_unit]['side']== 'enemy' and current_active_unit:
 			print(str(current_active_unit)+' is targeting '+targeted_unit)
 			if current_menu != Player_Choice.MAIN and current_menu != Player_Choice.ESCAPE:
@@ -163,6 +178,10 @@ func unit_targeted(targeted_element, targeted_unit: String, selected: bool):
 				target_lines.set(current_active_unit, new_line)
 				targeted_element.button_pressed = false
 				current_active_unit= null
+				if attack_button.button_pressed == true:
+					attack_button.button_pressed = false
+				if skill_button.button_pressed == true:
+					skill_button.button_pressed== false
 	else:
 		print(targeted_unit +' has been deselected')
 
@@ -215,16 +234,20 @@ func reset_stats():
 	round_number += 1
 
 func _on_attack_battle_scene_pressed() -> void:
-	current_menu = Player_Choice.ATTACK
+	if attack_button.button_pressed == true:
+		current_menu = Player_Choice.ATTACK
 
 func _on_defend_battle_scene_pressed() -> void:
-	current_menu = Player_Choice.DEFEND
+	if defend_button.button_pressed == true:
+		current_menu = Player_Choice.DEFEND
 
 func _on_skill_battle_scene_pressed() -> void:
-	current_menu = Player_Choice.SKILL
+	if skill_button.button_pressed == true:
+		current_menu = Player_Choice.SKILL
 
 func _on_inventory_battle_scene_pressed() -> void:
-	current_menu = Player_Choice.INVENTORY
+	if inventory_button.button_pressed == true:
+		current_menu = Player_Choice.INVENTORY
 
 func _on_end_turn_button_pressed() -> void:
 	if current_state == Enums.BattleState.PLAYER_CHOICE:

@@ -75,6 +75,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_cnbk2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_rud8b")
 theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
 theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
+toggle_mode = true
 text = "Attack
 "
 
@@ -86,6 +87,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_cnbk2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_rud8b")
 theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
 theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
+toggle_mode = true
 text = "Defend"
 
 [node name="skill_battle_scene" type="Button" parent="HBoxContainer/battle_menu/VBoxContainer" unique_id=2044990943]
@@ -96,6 +98,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_cnbk2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_rud8b")
 theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
 theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
+toggle_mode = true
 text = "Use Skill"
 
 [node name="inventory_battle_scene" type="Button" parent="HBoxContainer/battle_menu/VBoxContainer" unique_id=1774548643]
@@ -106,6 +109,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_cnbk2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_rud8b")
 theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
 theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
+toggle_mode = true
 text = "Inventory
 "
 
