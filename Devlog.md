@@ -214,3 +214,23 @@ for 'Skill' I have a fairly clear idea of what I want it to do:
 i.e when the player presses skill with a Unit selected or their unit with skill selected 
 they should be presented with the skills their character can activate. 
 but I am less sure what I want Defend to do.
+
+## 28/12
+### Game Design: Skill and Defend
+still stuck here, but its the winter holidays so I will contemplate this while taking it easy, 
+also need to work out how the skill menu will work.
+### Theoretical UI redo
+I am debating how I could redo the combat UI, 
+as it stands the current UI does what it needs to do but is a bit clunky.
+An idea is to have it inside the Unit UI buttons however 
+that would likely require completely redoing the code, 
+or I could have the battle UI be a Bar along the bottom of the screen,
+the BG will be completely covered during the battles, 
+but doing this will reshuffle the UI for units in battle 
+as the spacing currently is enforced by the menu.
+
+## 29/12
+Still in holiday mode so taking it easy, decided on how to redo the battle UI 
+and have done these changes, 
+fiddled with the anchor points for the unit UI inorder to not have them too close together 
+with the new UI change.

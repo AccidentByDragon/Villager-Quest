@@ -408,6 +408,7 @@ visible = false
 layout_mode = 1
 
 [node name="battle_scene" parent="CanvasLayer/UI" unique_id=944251727 instance=ExtResource("8_jkoln")]
+visible = false
 layout_mode = 1
 
 [node name="MapObjects" type="Node2D" parent="." unique_id=1677064479]

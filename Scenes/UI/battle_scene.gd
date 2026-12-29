@@ -10,10 +10,10 @@ const TURN_STATE = {
 }
 enum Player_Choice {MAIN, ATTACK, DEFEND, SKILL, INVENTORY, ESCAPE}
 
-@onready var attack_button = $HBoxContainer/battle_menu/VBoxContainer/attack_battle_scene
-@onready var defend_button = $HBoxContainer/battle_menu/VBoxContainer/defend_battle_scene
-@onready var skill_button = $HBoxContainer/battle_menu/VBoxContainer/skill_battle_scene
-@onready var inventory_button = $HBoxContainer/battle_menu/VBoxContainer/inventory_battle_scene
+@onready var attack_button = $battle_menu/HBoxContainer/attack_battle_scene
+@onready var defend_button = $battle_menu/HBoxContainer/defend_battle_scene
+@onready var skill_button = $battle_menu/HBoxContainer/skill_battle_scene
+@onready var inventory_button = $battle_menu/HBoxContainer/escape_battle_scene
 var current_active_unit : Object
 var round_number := 0
 var previous_state: Enums.BattleState
@@ -255,3 +255,4 @@ func _on_end_turn_button_pressed() -> void:
 
 func _on_escape_battle_scene_pressed() -> void:
 	current_menu = Player_Choice.ESCAPE
+	current_state = Enums.BattleState.FINISHED
