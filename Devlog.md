@@ -234,3 +234,6 @@ Still in holiday mode so taking it easy, decided on how to redo the battle UI
 and have done these changes, 
 fiddled with the anchor points for the unit UI inorder to not have them too close together 
 with the new UI change.
+
+## 30/12
+started work on a skill menu, but having a slow day; need to decide when to populate the menu

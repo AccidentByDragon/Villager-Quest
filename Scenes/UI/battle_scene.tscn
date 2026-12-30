@@ -74,6 +74,7 @@ offset_top = -100.0
 offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = 15
 alignment = 1
 
 [node name="attack_battle_scene" type="Button" parent="battle_menu/HBoxContainer" unique_id=1288707626]
@@ -149,6 +150,32 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
 theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
 text = "Flee
 "
+
+[node name="skill_menu_bg" type="ColorRect" parent="battle_menu" unique_id=1581506517]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -131.0
+offset_top = -351.0
+offset_right = 17.0
+offset_bottom = -123.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.79607844, 0.63529414, 0.18039216, 1)
+
+[node name="skill_menu" type="VBoxContainer" parent="battle_menu/skill_menu_bg" unique_id=1547423370]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.02
+anchor_right = 0.95
+anchor_bottom = 0.98
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="End_timer" type="Timer" parent="." unique_id=1412401094]
 
