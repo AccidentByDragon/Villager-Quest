@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://d3mixdju50ow5"]
+
+[ext_resource type="Script" uid="uid://btjgh6bf3ch4f" path="res://Scenes/UI/battle_scene.gd" id="1_rud8b"]
+[ext_resource type="Theme" uid="uid://b2wppyjy2oqwd" path="res://Assets/themes/new_theme.tres" id="1_x1u45"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cnbk2"]
+bg_color = Color(0.6901961, 0.07058824, 0.23137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rud8b"]
+bg_color = Color(0.4509804, 0.02745098, 0.14117648, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_77877"]
+bg_color = Color(0.9137255, 0.14901961, 0.32941177, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4iy4j"]
+bg_color = Color(0.9137255, 0.14901961, 0.32941177, 1)
+
+[node name="battle_scene" type="Control" unique_id=944251727]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rud8b")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1756967579]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.8
+offset_left = 150.0
+offset_right = -150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="player_unit_container" type="VBoxContainer" parent="HBoxContainer" unique_id=1826549664]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_constants/separation = 40
+
+[node name="enemy_unit_container" type="VBoxContainer" parent="HBoxContainer" unique_id=2072247106]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 40
+
+[node name="battle_menu" type="ColorRect" parent="." unique_id=1579792271]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -350.0
+offset_top = -120.0
+offset_right = 350.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0.79607844, 0.63529414, 0.18039216, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="battle_menu" unique_id=1554271623]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="attack_battle_scene" type="Button" parent="battle_menu/HBoxContainer" unique_id=1288707626]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_x1u45")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cnbk2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rud8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
+toggle_mode = true
+text = "Attack
+"
+
+[node name="defend_battle_scene" type="Button" parent="battle_menu/HBoxContainer" unique_id=831396538]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_x1u45")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cnbk2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rud8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
+toggle_mode = true
+text = "Defend"
+
+[node name="skill_battle_scene" type="Button" parent="battle_menu/HBoxContainer" unique_id=2044990943]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_x1u45")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cnbk2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rud8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
+toggle_mode = true
+text = "Use Skill"
+
+[node name="inventory_battle_scene" type="Button" parent="battle_menu/HBoxContainer" unique_id=1774548643]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_x1u45")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cnbk2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rud8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
+toggle_mode = true
+text = "Inventory
+"
+
+[node name="end_turn_button" type="Button" parent="battle_menu/HBoxContainer" unique_id=1337744776]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_x1u45")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cnbk2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rud8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
+text = "End Turn
+"
+
+[node name="escape_battle_scene" type="Button" parent="battle_menu/HBoxContainer" unique_id=257559227]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_x1u45")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cnbk2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rud8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_77877")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4iy4j")
+text = "Flee
+"
+
+[node name="skill_menu_bg" type="ColorRect" parent="battle_menu" unique_id=1581506517]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -131.0
+offset_top = -351.0
+offset_right = 17.0
+offset_bottom = -123.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.79607844, 0.63529414, 0.18039216, 1)
+
+[node name="skill_menu" type="VBoxContainer" parent="battle_menu/skill_menu_bg" unique_id=1547423370]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.02
+anchor_right = 0.95
+anchor_bottom = 0.98
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="End_timer" type="Timer" parent="." unique_id=1412401094]
+
+[connection signal="pressed" from="battle_menu/HBoxContainer/attack_battle_scene" to="." method="_on_attack_battle_scene_pressed"]
+[connection signal="pressed" from="battle_menu/HBoxContainer/defend_battle_scene" to="." method="_on_defend_battle_scene_pressed"]
+[connection signal="pressed" from="battle_menu/HBoxContainer/skill_battle_scene" to="." method="_on_skill_battle_scene_pressed"]
+[connection signal="pressed" from="battle_menu/HBoxContainer/inventory_battle_scene" to="." method="_on_inventory_battle_scene_pressed"]
+[connection signal="pressed" from="battle_menu/HBoxContainer/end_turn_button" to="." method="_on_end_turn_button_pressed"]
+[connection signal="pressed" from="battle_menu/HBoxContainer/escape_battle_scene" to="." method="_on_escape_battle_scene_pressed"]
+[connection signal="timeout" from="End_timer" to="." method="end_battle"]

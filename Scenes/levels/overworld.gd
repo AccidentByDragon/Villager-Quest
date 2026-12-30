@@ -12,6 +12,7 @@ const SETTLEMENT_TYPES={
 var astar_grid: AStarGrid2D
 @onready var tile_map: TileMapLayer = $TileLayers/GroundLayer
 @onready var camera : Camera2D = $Camera2D
+@onready var battle_scene: Control = $CanvasLayer/UI/battle_scene
 var unit_selected: bool = false
 var current_id_path: Array[Vector2i]
 var currenty_selected_unit: Node2D
@@ -24,6 +25,8 @@ func _ready() -> void:
 	astar_grid.cell_size = Data.CELL_SIZE
 	astar_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	astar_grid.update()
+	while Data.available_adventurers.values().size() < 3:
+		Data.generate_adventurer()
 	currenty_selected_unit = $Characters/Player_Overworld
 	current_state = Enums.PlayerState.SETTLEMENT
 	for settlement in get_tree().get_nodes_in_group('Settlements'):
@@ -36,7 +39,7 @@ func _ready() -> void:
 		# this will do for now but we need a solution if we want Random generation
 		
 		# add Function to mark Settlement on Grid
-		
+
 
 func _physics_process(_delta: float) -> void:
 	if current_state == Enums.PlayerState.ACTIVE or current_state == Enums.PlayerState.RESTING:
@@ -85,9 +88,20 @@ func generate_path(selected_unit: Node2D, target_pos: Vector2):
 func open_shop(shop_type: Enums.SettlementType, settlment: Node2D, new_res: SettlementResource):
 	current_state = Enums.PlayerState.SETTLEMENT
 	current_settlement = settlment
-	$CanvasLayer/UI/MenuUI.show()
+	$CanvasLayer/UI/MenuUI/VBoxContainer/SettlementMenu.show()
 	var name_to_display = Data.SETTLEMENT_DATA[shop_type]['name']
 	$CanvasLayer/UI/MenuUI/VBoxContainer/SettlementMenu.setup(name_to_display, new_res)
+
+func start_battle():
+	current_state = Enums.PlayerState.FIGHTING
+	battle_scene.setup_battle(self)
+	battle_scene.show()
+
+
+func end_battle(_victory: bool):
+	current_state = Enums.PlayerState.RESTING
+	battle_scene.hide()
+	print(battle_scene.visible)
 
 func _on_settlement_menu_open_recruit_tab() -> void:
 	$CanvasLayer/UI/RecruitmentTab.setup()
@@ -98,5 +112,9 @@ func _on_settlement_menu_open_shop_tab() -> void:
 	$CanvasLayer/UI/ShoppingTab.show()
 
 func _on_settlement_menu_close_settlement_tab() -> void:
-	$CanvasLayer/UI/MenuUI.hide()
+	$CanvasLayer/UI/MenuUI/VBoxContainer/SettlementMenu.hide()
 	current_state = Enums.PlayerState.RESTING
+
+func _on_button_button_down() -> void:
+		start_battle()
+		print('start battle pressed')

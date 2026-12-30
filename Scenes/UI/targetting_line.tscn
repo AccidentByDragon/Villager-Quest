@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cio42pqqon6e1"]
+
+[ext_resource type="Script" uid="uid://cirdxbe1vdof0" path="res://Scenes/UI/targetting_line.gd" id="1_v4dya"]
+
+[sub_resource type="Curve" id="Curve_00aus"]
+_data = [Vector2(0.009118542, 0.5078125), 0.0, 0.0, 0, 0, Vector2(0.99999, 0.5625), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="TargettingLine" type="Line2D" unique_id=1008151299]
+width_curve = SubResource("Curve_00aus")
+default_color = Color(0.7416316, 0.10372221, 9.62615e-08, 1)
+end_cap_mode = 2
+script = ExtResource("1_v4dya")
